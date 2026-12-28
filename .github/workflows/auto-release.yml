@@ -51,7 +51,7 @@ jobs:
           GALAXY_API_KEY: ${{ secrets.GALAXY_API_KEY }}
         run: |
           if [ -n "$GALAXY_API_KEY" ]; then
-            ansible-galaxy collection publish dist/*.tar.gz --api-key "$GALAXY_API_KEY"
+            ansible-galaxy collection publish "${RUNNER_TEMP}"/dist/*.tar.gz --api-key "$GALAXY_API_KEY"
           else
             echo "GALAXY_API_KEY secret not set - skipping Galaxy publish"
           fi
