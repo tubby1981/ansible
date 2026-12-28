@@ -12,7 +12,7 @@ inet_interfaces = {{ mailserver_postfix_inet_interfaces }}
 inet_protocols = {{ mailserver_postfix_inet_protocols }}
 
 # Mail delivery
-mydestination = $myhostname, {{ ansible_fqdn }}, {{ ansible_hostname }}, localhost.{{ mailserver_domain }}, localhost
+mydestination = $myhostname, {{ ansible_facts['fqdn'] }}, {{ ansible_facts['hostname'] }}, localhost.{{ mailserver_domain }}, localhost
 {% if mailserver_server_mode == 'forwarding' %}
 # Forwarding only: No local mailbox storage
 # All mail is forwarded via virtual_alias_maps

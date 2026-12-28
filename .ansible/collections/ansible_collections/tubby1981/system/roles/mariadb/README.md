@@ -40,7 +40,7 @@ Production-ready Ansible role for installing and configuring MariaDB or MySQL on
 
 ### Required Ansible Collections
 ```bash
-ansible-galaxy collection install community.mysql
+ansible-galaxy collection install ansible.mysql
 ```
 
 ## Role Variables

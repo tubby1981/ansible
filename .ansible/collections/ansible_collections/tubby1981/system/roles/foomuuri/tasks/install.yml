@@ -35,9 +35,35 @@
 - name: Package installation tasks (Debian/Ubuntu)
   when: foomuuri_install_method_resolved == "package"
   block:
-    - name: Add Debian Backports repository
-      ansible.builtin.apt_repository:
-        repo: "deb http://deb.debian.org/debian {{ ansible_facts['distribution_release'] }}-backports main"
+    - name: Install python3-debian (required by deb822_repository)
+      ansible.builtin.apt:
+        name: python3-debian
+        state: present
+      when: ansible_facts['distribution'] == 'Debian'
+
+    # Migration: remove the old .list file created by apt_repository, otherwise
+    # the repo will be defined twice (.list + .sources).
+    - name: Find legacy backports APT list file (migrated to deb822)
+      ansible.builtin.find:
+        paths: /etc/apt/sources.list.d
+        patterns: "*backports*.list"
+      register: foomuuri_legacy_backports_lists
+      when: ansible_facts['distribution'] == 'Debian'
+
+    - name: Remove legacy backports APT list file (migrated to deb822)
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: absent
+      loop: "{{ foomuuri_legacy_backports_lists.files | default([]) }}"
+      when: ansible_facts['distribution'] == 'Debian'
+
+    - name: Add Debian Backports repository (deb822)
+      ansible.builtin.deb822_repository:
+        name: debian-backports
+        types: deb
+        uris: http://deb.debian.org/debian
+        suites: "{{ ansible_facts['distribution_release'] }}-backports"
+        components: [main]
         state: present
       when: ansible_facts['distribution'] == 'Debian'
 
@@ -64,7 +90,7 @@
         - foomuuri_aur_helper_check.rc == 0
         - foomuuri_aur_helper in ['yay', 'paru', 'trizen']
       become: true
-      become_user: "{{ ansible_user_id }}"
+      become_user: "{{ ansible_facts['user_id'] }}"
 
     - name: Manual AUR installation with makepkg
       when: foomuuri_aur_helper_check.rc != 0 or foomuuri_aur_helper == 'makepkg'
@@ -87,7 +113,7 @@
             makepkg --noconfirm
           changed_when: false
           become: true
-          become_user: "{{ ansible_user_id }}"
+          become_user: "{{ ansible_facts['user_id'] }}"
 
         - name: Find built package
           ansible.builtin.find:

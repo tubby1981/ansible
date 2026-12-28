@@ -22,7 +22,7 @@
     owner: root
     group: root
     mode: '0755'
-  when: mariadb_config_include_files | length
+  when: mariadb_config_include_files | length > 0
 
 - name: Copy my.cnf override files into include directory.
   ansible.builtin.template:
@@ -74,13 +74,13 @@
 - name: Ensure error log file exists (if configured).
   ansible.builtin.file:
     path: "{{ mariadb_log_error }}"
-    state: touch # Maakt het bestand aan als het niet bestaat
+    state: touch # Creates the file if it does not exist
     owner: mysql
-    group: mysql # Stel hier de juiste gebruiker en groep in
-    mode: '0640' # Stel hier de juiste permissies in
+    group: mysql # Set the correct user and group here
+    mode: '0640' # Set the correct permissions here
   when:
-    - mariadb_log | default(true)
-    - mariadb_log_error | default(false)
+    - mariadb_log | default('', true) | length > 0
+    - mariadb_log_error | default('', true) | length > 0
 
 - name: Set ownership on error log file (if configured).
   ansible.builtin.file:
@@ -90,8 +90,8 @@
     group: "{{ mariadb_log_file_group }}"
     mode: '0640'
   when:
-    - mariadb_log | default(true)
-    - mariadb_log_error | default(false)
+    - mariadb_log | default('', true) | length > 0
+    - mariadb_log_error | default('', true) | length > 0
 
 - name: Ensure MySQL is started and enabled on boot.
   ansible.builtin.service:

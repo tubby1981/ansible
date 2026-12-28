@@ -29,7 +29,7 @@
 - name: 2. Remove raw nftables rule files (If Disabled)
   ansible.builtin.file:
     path: "{{ foomuuri_config_path | default('/etc/foomuuri') }}/{{ item.name }}"
-    state: absent # Dit zorgt ervoor dat het bestand wordt verwijderd
+    state: absent # This ensures the file is removed
   loop: "{{ foomuuri_raw_nft_files + foomuuri_extra_raw_nft_files }}"
   when: (foomuuri_raw_nft_files or foomuuri_extra_raw_nft_files) and item.enabled is defined and not item.enabled
   notify:

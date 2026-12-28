@@ -1,10 +1,10 @@
 ---
 # -------------------------------------------------
 # PostfixAdmin role – main tasks
-# Spiegelfunctie van de roundcube-role: upstream-tarball
-# (checksum-verified), DocumentRoot `public`, DB-migratie
-# via upgrade.php afgeschermd met een schema-versie-controle,
-# backups (DB + config) vóór elke upgrade.
+# Mirror of the roundcube role: upstream tarball
+# (checksum-verified), DocumentRoot `public`, DB migration
+# via upgrade.php guarded by a schema version check,
+# backups (DB + config) before every upgrade.
 # -------------------------------------------------
 
 - name: Create PostfixAdmin installation directory
@@ -40,7 +40,7 @@
          or postfixadmin_installed_version is version(postfixadmin_version, '<') }}
 
 # ---------------------------------------------------------------------
-# Backups vóór elke upgrade (DB + config)
+# Backups before every upgrade (DB + config)
 # ---------------------------------------------------------------------
 - name: Ensure backup directory exists
   ansible.builtin.file:
@@ -60,6 +60,8 @@
   when:
     - postfixadmin_needs_upgrade
     - postfixadmin_database_type == "mysql"
+    # Check mode does not create the backup directory; skip the action.
+    - not ansible_check_mode
   changed_when: true
 
 - name: Check if PostfixAdmin config file exists
@@ -77,16 +79,21 @@
   when:
     - postfixadmin_needs_upgrade
     - postfixadmin_config_file.stat.exists | default(false)
+    # Check mode does not create the backup directory; skip the action.
+    - not ansible_check_mode
 
 # ---------------------------------------------------------------------
-# Installatie / upgrade uit upstream-tarball (checksum geverifieerd)
+# Installation / upgrade from upstream tarball (checksum verified)
 # ---------------------------------------------------------------------
 - name: Create temp directory for download
   ansible.builtin.file:
     path: "{{ postfixadmin_temp_dir }}"
     state: directory
     mode: '0755'
-  when: postfixadmin_needs_upgrade
+  when:
+    - postfixadmin_needs_upgrade
+    # Action tasks need the real download/extract; check mode skips them.
+    - not ansible_check_mode
 
 - name: Download PostfixAdmin (checksum-verified)
   ansible.builtin.get_url:
@@ -94,21 +101,27 @@
     dest: "{{ postfixadmin_temp_dir }}/postfixadmin.tar.gz"
     checksum: "sha256:{{ postfixadmin_download_checksum }}"
     mode: '0644'
-  when: postfixadmin_needs_upgrade
+  when:
+    - postfixadmin_needs_upgrade
+    - not ansible_check_mode
 
 - name: Extract PostfixAdmin
   ansible.builtin.unarchive:
     src: "{{ postfixadmin_temp_dir }}/postfixadmin.tar.gz"
     dest: "{{ postfixadmin_temp_dir }}"
     remote_src: true
-  when: postfixadmin_needs_upgrade
+  when:
+    - postfixadmin_needs_upgrade
+    - not ansible_check_mode
 
 - name: Copy PostfixAdmin files to installation directory (install or upgrade)
   ansible.posix.synchronize:
     src: "{{ postfixadmin_temp_dir }}/{{ postfixadmin_source_dir }}/"
     dest: "{{ postfixadmin_install_dir }}/"
   delegate_to: "{{ inventory_hostname }}"
-  when: postfixadmin_needs_upgrade
+  when:
+    - postfixadmin_needs_upgrade
+    - not ansible_check_mode
 
 - name: Set correct ownership after copy
   ansible.builtin.file:
@@ -116,7 +129,9 @@
     owner: "{{ postfixadmin_web_user }}"
     group: "{{ postfixadmin_web_group }}"
     recurse: true
-  when: postfixadmin_needs_upgrade
+  when:
+    - postfixadmin_needs_upgrade
+    - not ansible_check_mode
 
 - name: Create PostfixAdmin templates_c directory
   ansible.builtin.file:
@@ -127,8 +142,8 @@
     mode: '0755'
 
 # ---------------------------------------------------------------------
-# Setup-password hash: stabiel (uit vault) of één keer gehasht + gecached,
-# zodat de config-template idempotent blijft (bcrypt-zaalt is random).
+# Setup password hash: stable (from vault) or hashed once + cached,
+# so the config template stays idempotent (bcrypt salting is random).
 # ---------------------------------------------------------------------
 - name: Ensure setup hash cache directory exists
   ansible.builtin.file:
@@ -174,6 +189,9 @@
     - postfixadmin_setup_password_hash | length == 0
     - postfixadmin_setup_password | length > 0
     - not postfixadmin_hash_cache_stat.stat.exists
+    # The computed hash only exists outside check mode (the compute
+    # task is skipped there); skip writing the cache file.
+    - not ansible_check_mode
   no_log: true
 
 - name: Read cached setup password hash
@@ -196,7 +214,7 @@
   no_log: true
 
 # ---------------------------------------------------------------------
-# Config-bestand
+# Config file
 # ---------------------------------------------------------------------
 - name: Configure PostfixAdmin (config.local.php)
   ansible.builtin.template:
@@ -208,10 +226,10 @@
   no_log: true
 
 # ---------------------------------------------------------------------
-# Database: schema-versie controleren en (beveiligd) migreren
+# Database: check the schema version and (safely) migrate
 # ---------------------------------------------------------------------
 - name: Query current PostfixAdmin DB schema version
-  community.mysql.mysql_query:
+  ansible.mysql.mysql_query:
     login_db: "{{ postfixadmin_database_name }}"
     login_unix_socket: /var/run/mysqld/mysqld.sock
     query: "SELECT value FROM config WHERE name = 'version'"
@@ -230,7 +248,7 @@
          else '0' }}
   when: postfixadmin_database_type == "mysql"
 
-# Migratie alleen bij ouder schema (of Fresh DB); herhaling = no-op.
+# Migration only when the schema is older (or a fresh DB); repeated runs are a no-op.
 - name: Run PostfixAdmin database upgrade (upgrade.php)
   ansible.builtin.command:
     cmd: php public/upgrade.php
@@ -253,9 +271,9 @@
 # ---------------------------------------------------------------------
 # Security & cleanup
 # ---------------------------------------------------------------------
-# Verwijder de oude alias-config uit de mailserver-role (alias /postfixadmin):
-# het dedicated vhost (mail.handigerecepten.nl, DocumentRoot public) is
-# leidend. No-op als de config er niet is.
+# Remove the old alias config from the mailserver role (alias /postfixadmin):
+# the dedicated vhost (DocumentRoot public) is authoritative.
+# No-op if the config is absent.
 - name: Remove legacy PostfixAdmin Apache alias configuration
   ansible.builtin.file:
     path: "{{ item }}"

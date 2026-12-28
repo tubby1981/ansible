@@ -1,6 +1,6 @@
 ---
 - name: Ensure default user is present.
-  community.mysql.mysql_user:
+  ansible.mysql.mysql_user:
     name: "{{ mariadb_user_name }}"
     host: 'localhost'
     password: "{{ mariadb_user_password }}"
@@ -34,11 +34,11 @@
   register: mariadb_root_hosts
   changed_when: false
   check_mode: false
-  # Expliciete definitie van mislukking:
+  # Explicit definition of failure:
   failed_when: mariadb_root_hosts.rc != 0 or mariadb_root_hosts.stderr | length > 0
   when: mariadb_install_packages | bool or mariadb_root_password_update
 
-# Note: We do not use community.mysql.mariadb_user for this operation, as it doesn't always update
+# Note: We do not use ansible.mysql.mariadb_user for this operation, as it doesn't always update
 # the root password correctly. See: https://goo.gl/MSOejW
 # Set root password for MySQL >= 5.7.x.
 - name: Update MySQL root password for localhost root account (5.7.x).
@@ -47,7 +47,7 @@
     'ALTER USER "{{ mariadb_root_username }}"@"{{ item }}"
     IDENTIFIED WITH mariadb_native_password BY "{{ mariadb_root_password }}"; FLUSH PRIVILEGES;'
   with_items: "{{ mariadb_root_hosts.stdout_lines | default([]) }}"
-  register: mariadb_update_root_password # <-- VOEG DEZE REGEL TOE
+  register: mariadb_update_root_password # <-- ADD THIS LINE
   changed_when: mariadb_update_root_password.rc == 0
   when: >
     ((mariadb_install_packages | bool) or mariadb_root_password_update)
@@ -59,7 +59,7 @@
     mysql -NBe
     'SET PASSWORD FOR "{{ mariadb_root_username }}"@"{{ item }}" = PASSWORD("{{ mariadb_root_password }}"); FLUSH PRIVILEGES;'
   with_items: "{{ mariadb_root_hosts.stdout_lines | default([]) }}"
-  register: mariadb_update_root_password_legacy # <-- VOEG DEZE REGEL TOE
+  register: mariadb_update_root_password_legacy # <-- ADD THIS LINE
   changed_when: mariadb_update_root_password_legacy.rc == 0
   when: >
     ((mariadb_install_packages | bool) or mariadb_root_password_update)
@@ -82,14 +82,14 @@
   check_mode: false
 
 - name: Remove anonymous MySQL users.
-  community.mysql.mysql_user:
+  ansible.mysql.mysql_user:
     name: ""
     host: "{{ item }}"
     state: absent
   with_items: "{{ mariadb_anonymous_hosts.stdout_lines | default([]) }}"
 
 - name: Remove MySQL test database.
-  community.mysql.mysql_db:
+  ansible.mysql.mysql_db:
     name: 'test'
     state: absent
     login_user: "{{ mariadb_root_username }}"

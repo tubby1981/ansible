@@ -9,10 +9,13 @@
   register: hetzner_network_override_metadata_check
   ignore_errors: true
   changed_when: false
+  # uri supports no check mode; the probe is a read-only GET, so run it
+  # always — otherwise --check skips it and .status is undefined below.
+  check_mode: false
 
 - name: Set Hetzner detection fact
   ansible.builtin.set_fact:
-    hetzner_network_override_is_cloud: "{{ hetzner_network_override_metadata_check.status == 200 }}"
+    hetzner_network_override_is_cloud: "{{ (hetzner_network_override_metadata_check.status | default(-1)) == 200 }}"
 
 - name: Fail if not on Hetzner Cloud
   ansible.builtin.fail:
@@ -29,14 +32,16 @@
   register: hetzner_network_override_metadata
   when: hetzner_network_override_is_cloud
   changed_when: false
+  check_mode: false
 
 - name: Parse metadata and set network facts
   ansible.builtin.set_fact:
-    hetzner_network_override_server_id: "{{ hetzner_network_override_metadata.json['instance-id'] | default('') }}"
-    hetzner_network_override_detected_hostname: "{{ hetzner_network_override_metadata.json.hostname | default('') }}"
+    # Hetzner metadata returns YAML (text/plain), not JSON — use from_yaml.
+    hetzner_network_override_server_id: "{{ (hetzner_network_override_metadata.content | from_yaml)['instance-id'] | default('') }}"
+    hetzner_network_override_detected_hostname: "{{ (hetzner_network_override_metadata.content | from_yaml).hostname | default('') }}"
   when:
     - hetzner_network_override_is_cloud
-    - hetzner_network_override_metadata.json is defined
+    - hetzner_network_override_metadata.content is defined
 
 - name: Get current network configuration from Ansible facts
   ansible.builtin.set_fact:
@@ -49,12 +54,12 @@
 
 - name: Get IPv6 configuration from Ansible facts
   ansible.builtin.set_fact:
-    hetzner_network_override_ipv6_address: "{{ ansible_default_ipv6.address }}"
-    hetzner_network_override_ipv6_prefix: "{{ ansible_default_ipv6.prefix }}"
+    hetzner_network_override_ipv6_address: "{{ ansible_facts['default_ipv6'].address }}"
+    hetzner_network_override_ipv6_prefix: "{{ ansible_facts['default_ipv6'].prefix }}"
   when:
     - hetzner_network_override_ipv6_address == "" or hetzner_network_override_force_detection | bool
-    - ansible_default_ipv6 is defined
-    - ansible_default_ipv6.address is defined
+    - ansible_facts['default_ipv6'] is defined
+    - ansible_facts['default_ipv6'].address is defined
 
 - name: Fetch additional info from Hetzner API (if token provided)
   when:

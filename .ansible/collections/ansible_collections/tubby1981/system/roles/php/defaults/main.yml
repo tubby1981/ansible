@@ -6,9 +6,9 @@ php_install_enabled: true
 php_version: "8.6"
 # Supported versions: 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6 (sury)
 
-# Legacy PHP-versionen die verwijderd moeten worden (FPM-pakketten +
-# service). Leeg = laten staan (open vraag 1: php8.4-fpm op de server).
-# Voorbeeld: php_versions_to_remove: ["8.4"]
+# Legacy PHP versions that should be removed (FPM packages +
+# service). Empty = leave in place (open question 1: php8.4-fpm on the server).
+# Example: php_versions_to_remove: ["8.4"]
 php_versions_to_remove: []
 
 # PHP-FPM configuration
@@ -89,9 +89,9 @@ php_webserver_name: apache2
 
 # Repository configuration
 php_enable_ppa: true
-# For Ubuntu: Uses ppa:ondrej/php (deb822 URI hieronder)
+# For Ubuntu: Uses ppa:ondrej/php (deb822 URI below)
 # For Debian: Uses packages.sury.org/php
-php_ppa_repository: "ppa:ondrej/php"  # (legacy, niet meer gebruikt door de role)
+php_ppa_repository: "ppa:ondrej/php"  # (legacy, no longer used by the role)
 php_ppa_uri: "https://ppa.launchpadcontent.net/ondrej/php/ubuntu"
 
 # Service management

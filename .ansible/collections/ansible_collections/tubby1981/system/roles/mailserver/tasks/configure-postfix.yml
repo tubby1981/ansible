@@ -117,7 +117,7 @@
     force: true
   when: mailserver_postfix_use_relay
   notify:
-    - postmap sasl_passwd
+    - Postmap sasl_passwd
     - Restart postfix
   tags: [postfix, mta]
 

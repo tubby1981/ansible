@@ -49,8 +49,8 @@
 
 {% if item.with_letsencrypt %}
 {% if item.http_redirect | default(false) %}
-    # HTTP→HTTPS redirect; het ACME-challenge-pad blijft bereikbaar
-    # (poort 80 moet open blijven voor Let's Encrypt HTTP-01).
+    # HTTP→HTTPS redirect; the ACME challenge path remains reachable
+    # (port 80 must stay open for Let's Encrypt HTTP-01).
     RewriteEngine On
     RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
     RewriteRule ^/(.*)$ https://%{SERVER_NAME}/$1 [R=301,L]

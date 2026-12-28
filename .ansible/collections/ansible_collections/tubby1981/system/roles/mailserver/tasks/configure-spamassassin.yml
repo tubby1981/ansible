@@ -25,7 +25,7 @@
     owner: root
     group: root
     mode: '0644'
-  notify: Restart spamd service
+  notify: Restart spamd
   tags: [spamassassin, antispam]
 
 - name: Configure SpamAssassin daemon options in the correct file
@@ -34,7 +34,7 @@
     regexp: '^OPTIONS='
     line: 'OPTIONS="--create-prefs --max-children 5 --helper-home-dir --username spamd"'
   notify:
-    - Restart spamd service
+    - Restart spamd
   tags: [spamassassin, antispam]
 
 - name: Update SpamAssassin rules
@@ -50,7 +50,7 @@
   when: mailserver_sa_update.rc == 0
   register: mailserver_sa_compile
   changed_when: true
-  notify: Restart spamd service
+  notify: Restart spamd
   tags: [spamassassin, antispam]
 
 - name: Configure Postfix to use SpamAssassin

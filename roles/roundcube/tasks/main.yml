@@ -60,7 +60,7 @@
          and roundcube_installed_version is version(roundcube_version, '<') }}
 
 # ---------------------------------------------------------------------
-# Backups vóór elke upgrade (DB + config)
+# Backups before every upgrade (DB + config)
 # ---------------------------------------------------------------------
 - name: Ensure backup directory exists
   ansible.builtin.file:
@@ -80,6 +80,8 @@
   when:
     - roundcube_needs_upgrade
     - roundcube_database_type == "mysql"
+    # Check mode does not create the backup directory; skip the action.
+    - not ansible_check_mode
   changed_when: true
 
 - name: Backup Roundcube config file (before upgrade)
@@ -91,9 +93,11 @@
   when:
     - roundcube_needs_upgrade
     - roundcube_installed.stat.exists
+    # Check mode does not create the backup directory; skip the action.
+    - not ansible_check_mode
 
 # ---------------------------------------------------------------------
-# Installatie / upgrade uit upstream-tarball (checksum geverifieerd)
+# Installation / upgrade from upstream tarball (checksum verified)
 # ---------------------------------------------------------------------
 - name: Download Roundcube (checksum-verified)
   ansible.builtin.get_url:
@@ -101,14 +105,19 @@
     dest: "{{ roundcube_temp_dir }}/roundcube.tar.gz"
     checksum: "sha256:{{ roundcube_download_checksum }}"
     mode: '0644'
-  when: not roundcube_installed.stat.exists or roundcube_needs_upgrade
+  when:
+    - not roundcube_installed.stat.exists or roundcube_needs_upgrade
+    # Action tasks need the real download/extract; check mode skips them.
+    - not ansible_check_mode
 
 - name: Extract Roundcube
   ansible.builtin.unarchive:
     src: "{{ roundcube_temp_dir }}/roundcube.tar.gz"
     dest: "{{ roundcube_temp_dir }}"
     remote_src: true
-  when: not roundcube_installed.stat.exists or roundcube_needs_upgrade
+  when:
+    - not roundcube_installed.stat.exists or roundcube_needs_upgrade
+    - not ansible_check_mode
 
 - name: Create installation directory
   ansible.builtin.file:
@@ -123,7 +132,9 @@
     src: "{{ roundcube_temp_dir }}/roundcubemail-{{ roundcube_version }}/"
     dest: "{{ roundcube_install_dir }}/"
   delegate_to: "{{ inventory_hostname }}"
-  when: not roundcube_installed.stat.exists or roundcube_needs_upgrade
+  when:
+    - not roundcube_installed.stat.exists or roundcube_needs_upgrade
+    - not ansible_check_mode
 
 - name: Set correct ownership after copy
   ansible.builtin.file:
@@ -131,7 +142,9 @@
     owner: "{{ roundcube_user }}"
     group: "{{ roundcube_group }}"
     recurse: true
-  when: not roundcube_installed.stat.exists or roundcube_needs_upgrade
+  when:
+    - not roundcube_installed.stat.exists or roundcube_needs_upgrade
+    - not ansible_check_mode
 
 - name: Create logs directory
   ansible.builtin.file:
@@ -173,10 +186,10 @@
   when: roundcube_install_composer_deps
 
 # ---------------------------------------------------------------------
-# Database: aanmaken, initialiseren en (beveiligd) migreren
+# Database: create, initialize and (safely) migrate
 # ---------------------------------------------------------------------
 - name: Create Roundcube database
-  community.mysql.mysql_db:
+  ansible.mysql.mysql_db:
     name: "{{ roundcube_database_name }}"
     state: present
     login_unix_socket: /var/run/mysqld/mysqld.sock
@@ -185,7 +198,7 @@
     - roundcube_use_existing_mariadb | default(true)
 
 - name: Create Roundcube database user
-  community.mysql.mysql_user:
+  ansible.mysql.mysql_user:
     name: "{{ roundcube_database_user }}"
     password: "{{ roundcube_database_password }}"
     priv: "{{ roundcube_database_name }}.*:ALL"
@@ -200,7 +213,7 @@
     - roundcube_use_existing_mariadb | default(true)
 
 - name: Check if database is initialized
-  community.mysql.mysql_query:
+  ansible.mysql.mysql_query:
     login_db: "{{ roundcube_database_name }}"
     login_unix_socket: /var/run/mysqld/mysqld.sock
     query: "SHOW TABLES LIKE 'users'"
@@ -210,7 +223,7 @@
   failed_when: false
 
 - name: Initialize database schema
-  community.mysql.mysql_db:
+  ansible.mysql.mysql_db:
     name: "{{ roundcube_database_name }}"
     state: import
     target: "{{ roundcube_install_dir }}/SQL/mysql.initial.sql"
@@ -221,7 +234,7 @@
     - roundcube_db_check.rowcount[0] == 0
 
 - name: Query current Roundcube DB schema version
-  community.mysql.mysql_query:
+  ansible.mysql.mysql_query:
     login_db: "{{ roundcube_database_name }}"
     login_unix_socket: /var/run/mysqld/mysqld.sock
     query: "SELECT value FROM system WHERE name = 'roundcube-version'"
@@ -243,7 +256,7 @@
          else '0' }}
   when: roundcube_database_type == "mysql"
 
-# Migratie alleen bij ouder schema; herhaling = no-op.
+# Migration only when the schema is older; repeated runs are a no-op.
 - name: Run Roundcube database migration (updatedb.sh)
   ansible.builtin.command:
     cmd: php bin/updatedb.sh --package=roundcube --dir=SQL

@@ -161,11 +161,14 @@
   when: apache_enabled and (item.enabled | default(true))
   notify: Restart apache
   tags: [apache, vhosts, configuration]
+# force: true converts stray regular files in sites-enabled (manual copies or
+# certbot edits) back into symlinks to the Ansible-managed config.
 - name: Enable Apache VHosts (symlink sites-enabled)
   ansible.builtin.file:
     src: "{{ apache_sites_available_dir }}/{{ item.server_name }}.conf"
     dest: "{{ apache_sites_enabled_dir }}/{{ item.server_name }}.conf"
     state: link
+    force: true
   loop: "{{ apache_vhosts }}"
   when: apache_enabled and (item.enabled | default(true))
   notify: Restart apache
@@ -374,8 +377,8 @@
     - apache_certbot_challenge_method == "http"
     - (item.enabled | default(true))
     - (item.with_letsencrypt | default(false))
-    # Vhosts met Ansible-beheerd SSL-vhost krijgen hun certificaat via
-    # certonly/webroot hieronder (zodat het SSL-vhost zelf templatable blijft).
+    # Vhosts with an Ansible-managed SSL vhost get their certificate via
+    # certonly/webroot below (so the SSL vhost itself stays templatable).
     - not (item.ssl_vhost_managed_by_ansible | default(false))
   register: apache_certbot_result_http
   changed_when: "'Congratulations' in apache_certbot_result_http.stdout or 'Successfully received certificate' in apache_certbot_result_http.stdout"
@@ -420,6 +423,7 @@
     src: "{{ apache_sites_available_dir }}/{{ item.item.server_name }}-le-ssl.conf"
     dest: "{{ apache_sites_enabled_dir }}/{{ item.item.server_name }}-le-ssl.conf"
     state: link
+    force: true
   loop: "{{ apache_certbot_result_dns.results | default([]) }}"
   when:
     - apache_certbot_enabled
@@ -428,8 +432,8 @@
   notify: Restart apache
   tags: [certbot, letsencrypt, dns-01]
 # --------------------------------------------------------------------
-# Role-managed SSL vhosts (HTTP-01 + Ansible-beheerd 443-vhost,
-# bijvoorbeeld voor een IP-allowlist via RequireAny)
+# Role-managed SSL vhosts (HTTP-01 + Ansible-managed 443 vhost,
+# for example for an IP allowlist via RequireAny)
 # --------------------------------------------------------------------
 - name: Select vhosts with Ansible-managed SSL vhost
   ansible.builtin.set_fact:
@@ -487,6 +491,7 @@
     src: "{{ apache_sites_available_dir }}/{{ item.server_name }}-le-ssl.conf"
     dest: "{{ apache_sites_enabled_dir }}/{{ item.server_name }}-le-ssl.conf"
     state: link
+    force: true
   loop: "{{ apache_managed_ssl_vhosts }}"
   when:
     - apache_certbot_enabled

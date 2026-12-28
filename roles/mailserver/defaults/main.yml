@@ -17,10 +17,10 @@ mailserver_db_user: "postfixadmin"
 mailserver_db_password: "{{ vault_postfixadmin_db_password }}"
 
 # PostfixAdmin Configuration
-# LET OP: de deployment van PostfixAdmin is verplaatst naar de dedicated
+# NOTE: the PostfixAdmin deployment has been moved to the dedicated
 # role `postfixadmin` (roles/postfixadmin/, playbook postfixadmin.yml).
-# Alleen op true zetten als je de ouderwetse ingebouwde deployment
-# (alias-config i.p.v. vhost) weer actief wilt maken.
+# Only set to true if you want to re-enable the old-fashioned built-in
+# deployment (alias config instead of vhost).
 mailserver_manage_postfixadmin: false
 mailserver_postfixadmin_version: "4.0.7"
 mailserver_postfixadmin_install_dir: "/var/www/postfixadmin"

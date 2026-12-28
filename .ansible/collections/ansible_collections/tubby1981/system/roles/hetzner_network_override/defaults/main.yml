@@ -2,7 +2,7 @@
 
 # hetzner_network_override API configuration
 hetzner_network_override_api_token: ""  # Set via environment variable or vault
-hetzner_network_override_api_url: "https://api.hetzner_network_override.cloud/v1"
+hetzner_network_override_api_url: "https://api.hetzner.cloud/v1"
 
 # Auto-detection settings
 hetzner_network_override_auto_detect: true

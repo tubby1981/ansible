@@ -132,9 +132,9 @@
 # ========================================
 # PostfixAdmin
 # ========================================
-# Deployment van PostfixAdmin is verplaatst naar de dedicated role
-# `postfixadmin` (playbook postfixadmin.yml). Zet mailserver_manage_postfixadmin
-# op true om de oude ingebouwde deployment hier weer te actief te maken.
+# PostfixAdmin deployment has been moved to the dedicated role
+# `postfixadmin` (playbook postfixadmin.yml). Set mailserver_manage_postfixadmin
+# to true to re-enable the old built-in deployment here.
 - name: Configure PostfixAdmin
   ansible.builtin.include_tasks: configure-postfixadmin.yml
   when: mailserver_manage_postfixadmin | default(false)

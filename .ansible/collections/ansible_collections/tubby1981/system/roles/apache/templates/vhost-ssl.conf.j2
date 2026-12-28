@@ -1,8 +1,8 @@
 # {{ ansible_managed }}
 # SSL VirtualHost configuration for {{ (item.item | default(item)).server_name }}
-# Generated for Let's Encrypt (DNS-01 of Ansible-beheerd HTTP-01 SSL-vhost)
+# Generated for Let's Encrypt (DNS-01 or Ansible-managed HTTP-01 SSL vhost)
 
-{# Werkt zowel als loop over certbot-results (item.item) als directe vhosts #}
+{# Works both as a loop over certbot results (item.item) and as direct vhosts #}
 {% set vh = item.item | default(item) %}
 
 <VirtualHost {{ apache_listen_addresses | join(' ') }}:{{ vh.ssl_port | default(443) }}>
@@ -20,9 +20,9 @@
     DocumentRoot {{ vh.document_root | default(apache_document_root) }}
 
 {# ============================================================
-   IP-allowlist (bijv. HERMES) — alleen op poort 443.
-   Standaard: Require all granted; bij ssl_ip_allowlist een
-   RequireAny-blok (plus loopback).
+   IP allowlist (e.g. HERMES) — only on port 443.
+   Default: Require all granted; with ssl_ip_allowlist a
+   RequireAny block (plus loopback).
    ============================================================ #}
 {% set ssl_allowlist = vh.ssl_ip_allowlist | default([]) %}
 {% if ssl_allowlist | length > 0 %}

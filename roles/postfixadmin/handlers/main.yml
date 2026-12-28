@@ -1,5 +1,5 @@
 ---
-# Handlers voor de postfixadmin role
+# Handlers for the postfixadmin role
 
 - name: Restart apache2
   ansible.builtin.service:

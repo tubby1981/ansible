@@ -3,48 +3,48 @@
 postfixadmin_version: "4.0.7"
 postfixadmin_download_url: >-
   https://github.com/postfixadmin/postfixadmin/releases/download/v{{ postfixadmin_version }}/postfixadmin-v{{ postfixadmin_version }}-php84.tar.gz
-# sha256 van de upstream-tarball (geverifieerd bij download)
+# sha256 of the upstream tarball (verified at download)
 postfixadmin_download_checksum: "39302590bcda082aea2591b34c13df451621442b98594e730daec6bb419ac5eb"
-# Top-level directory binnen de tarball
+# Top-level directory inside the tarball
 postfixadmin_source_dir: "postfixadmin-v{{ postfixadmin_version }}-php84"
 
 # Installation paths
 postfixadmin_install_dir: "/var/www/postfixadmin"
 postfixadmin_temp_dir: "/tmp/postfixadmin"
-# Backups (DB + config) vóór elke upgrade
+# Backups (DB + config) before each upgrade
 postfixadmin_backup_dir: "/var/backups/postfixadmin"
-# Cache voor de (stabiele) bcrypt-hash van het setup-password; voorkomt
-# niet-idempotente config-wijzigingen (het bcrypt-zaalt is random per aanroep)
+# Cache for the (stable) bcrypt hash of the setup password; prevents
+# non-idempotent config changes (the bcrypt salt is random per invocation)
 postfixadmin_setup_hash_cache_file: "/etc/postfixadmin/setup_password.hash"
 
-# DocumentRoot (4.x-structuur: app in public/)
+# DocumentRoot (4.x layout: app in public/)
 postfixadmin_document_root: "{{ postfixadmin_install_dir }}/public"
 
 # Webserver owner
 postfixadmin_web_user: "www-data"
 postfixadmin_web_group: "www-data"
 
-# Database configuration (users/wachtwoorden via vault!)
+# Database configuration (users/passwords via vault!)
 postfixadmin_database_type: "mysql"
 postfixadmin_database_host: "localhost"
 postfixadmin_database_name: "postfixadmin"
 postfixadmin_database_user: "postfixadmin"
-postfixadmin_database_password: "{{ vault_postfixadmin_db_password }}"  # Override met vault!
-# Database + user worden beheerd door de mariadb-role (host_vars/mariadb.yml)
+postfixadmin_database_password: "{{ vault_postfixadmin_db_password }}"  # Override with vault!
+# Database + user are managed by the mariadb role (host_vars/mariadb.yml)
 postfixadmin_use_existing_mariadb: true
 
-# Target DB-schema-versie (PostfixAdmin 4.0.7 = schema 1852).
-# upgrade.php draait alleen bij een oudere schema-versie; herhaling = no-op.
+# Target DB schema version (PostfixAdmin 4.0.7 = schema 1852).
+# upgrade.php only runs when the schema version is older; re-running is a no-op.
 postfixadmin_schema_version: 1852
 
 # Admin / setup
 postfixadmin_admin_email: "admin@handigerecepten.nl"
-# Plaintext setup password (uit vault) — alleen nodig als er geen hash is
+# Plaintext setup password (from vault) — only needed when no hash exists
 postfixadmin_setup_password: "{{ vault_postfixadmin_setup_password | default('') }}"
-# Of direct een bcrypt-hash uit vault (aanbevolen; heeft voorrang op plaintext)
+# Or a bcrypt hash directly from vault (recommended; takes precedence over plaintext)
 postfixadmin_setup_password_hash: "{{ vault_postfixadmin_setup_password_hash | default('') }}"
 
-# Password hashing (Dovecot ARGON2I, zoals de mailserver)
+# Password hashing (Dovecot ARGON2I, like the mail server)
 postfixadmin_encrypt: "dovecot:ARGON2I"
 postfixadmin_dovecotpw: "/usr/bin/doveadm pw -r 5"
 
@@ -67,9 +67,9 @@ postfixadmin_backup: "YES"
 postfixadmin_vacation: "NO"
 postfixadmin_default_language: "nl"
 
-# Mail server settings (PostfixAdmin verstuurt mail via lokale MTA)
+# Mail server settings (PostfixAdmin sends mail via the local MTA)
 postfixadmin_smtp_server: "localhost"
 postfixadmin_smtp_port: 25
 
-# Security: verwijder public/installer.php na (up)grade
+# Security: remove public/installer.php after (up)grade
 postfixadmin_remove_installer: true

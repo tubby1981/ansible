@@ -1,10 +1,10 @@
 ---
 # Repository setup for Debian-based systems
 #
-# LET OP: ansible.builtin.apt_key en ansible.builtin.apt_repository zijn
-# deprecated (verwijdering in ansible-core 2.25). Deze role gebruikt
-# daarom het deb822-formaat (.sources) via ansible.builtin.deb822_repository.
-# Deb822-repo's definiëren ook Signed-By, zodat apt_key niet meer nodig is.
+# NOTE: ansible.builtin.apt_key and ansible.builtin.apt_repository are
+# deprecated (removal in ansible-core 2.25). This role therefore uses
+# the deb822 format (.sources) via ansible.builtin.deb822_repository.
+# Deb822 repos also define Signed-By, so apt_key is no longer needed.
 
 - name: Detect if system is Debian or Ubuntu
   ansible.builtin.set_fact:
@@ -18,12 +18,12 @@
       - ca-certificates
       - lsb-release
       - gnupg
-      # Vereist door deb822_repository
+      # Required by deb822_repository
       - python3-debian
     state: present
     update_cache: true
 
-# Ubuntu PPA setup (deb822-formaat; signing key via keyserver-URL)
+# Ubuntu PPA setup (deb822 format; signing key via keyserver URL)
 - name: Add PHP PPA repository for Ubuntu
   when:
     - php_enable_ppa | bool
@@ -39,7 +39,7 @@
         signed_by: "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x4F4EA0AAE5267A6C"
         state: present
 
-# Debian Sury repository setup (deb822-formaat)
+# Debian Sury repository setup (deb822 format)
 - name: Add PHP Sury repository for Debian
   when:
     - php_enable_ppa | bool
@@ -51,8 +51,8 @@
         dest: /usr/share/keyrings/php-sury-archive-keyring.gpg
         mode: '0644'
 
-    # Migratie: verwijder het oude .list-bestand van apt_repository,
-    # anders wordt de repo dubbel gedefinieerd (.list + .sources).
+    # Migration: remove the old .list file from apt_repository,
+    # otherwise the repo would be defined twice (.list + .sources).
     - name: Remove legacy Sury APT list file (migrated to deb822)
       ansible.builtin.file:
         path: /etc/apt/sources.list.d/php-sury.list
@@ -68,8 +68,8 @@
         signed_by: /usr/share/keyrings/php-sury-archive-keyring.gpg
         state: present
 
-# Equivalent van de oude `update_cache: true` op apt_repository: verse
-# package lijnen direct na het toevoegen van de repo.
+# Equivalent of the old `update_cache: true` on apt_repository: refresh
+# package lists right after adding the repo.
 - name: Update APT cache after repository changes
   ansible.builtin.apt:
     update_cache: true

@@ -13,7 +13,7 @@ iface {{ hetzner_network_override_network_interface }} inet static
     gateway {{ hetzner_network_override_ipv4_gateway }}
     dns-nameservers 127.0.0.1
 
-{% if hetzner_network_override_ipv6_address != "" and hetzner_ipv6_address is defined %}
+{% if hetzner_network_override_ipv6_address != "" %}
 iface {{ hetzner_network_override_network_interface }} inet6 static
     address {{ hetzner_network_override_ipv6_address }}
     netmask {{ hetzner_network_override_ipv6_prefix }}

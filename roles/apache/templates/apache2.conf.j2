@@ -7,7 +7,7 @@
 {% if apache_server_name is defined and apache_server_name | length > 0 %}
 ServerName {{ apache_server_name }}
 {% else %}
-ServerName {{ ansible_fqdn }}
+ServerName {{ ansible_facts['fqdn'] }}
 {% endif %}
 
 # ServerRoot: The top of the directory tree under which the server's

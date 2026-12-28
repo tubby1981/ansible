@@ -1,6 +1,6 @@
 ---
 - name: Ensure replication user exists on master.
-  community.mysql.mysql_user:
+  ansible.mysql.mysql_user:
     name: "{{ mariadb_replication_user.name }}"
     host: "{{ mariadb_replication_user.host | default('%') }}"
     password: "{{ mariadb_replication_user.password }}"
@@ -12,7 +12,7 @@
     - (mariadb_replication_master | length) > 0
 
 - name: Check mariadb_slave replication status.
-  community.mysql.mysql_replication:
+  ansible.mysql.mysql_replication:
     mode: getslave
     login_user: "{{ mariadb_replication_user.name }}"
     login_password: "{{ mariadb_replication_user.password }}"
@@ -23,7 +23,7 @@
     - (mariadb_replication_master | length) > 0
 
 - name: Check master replication status.
-  community.mysql.mysql_replication:
+  ansible.mysql.mysql_replication:
     mode: getmaster
     delegate_to: "{{ mariadb_replication_master if mariadb_replication_master | length > 0 else 'SomeFakeStringBecauseOtherwisePlaybookBreaks' }}"
   register: mariadb_master
@@ -38,7 +38,7 @@
     - (mariadb_replication_master | length) > 0
 
 - name: Configure replication on the mariadb_slave.
-  community.mysql.mysql_replication:
+  ansible.mysql.mysql_replication:
     mode: changemaster
     master_host: "{{ mariadb_replication_master }}"
     master_user: "{{ mariadb_replication_user.name }}"
@@ -64,7 +64,7 @@
     - (mariadb_replication_master | length) > 0
 
 - name: Start replication.
-  community.mysql.mysql_replication:
+  ansible.mysql.mysql_replication:
     mode: startmariadb_slave
   when:
     - >

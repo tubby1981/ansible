@@ -51,7 +51,7 @@ mailserver_spamassassin_packages:
   - spamassassin
   - spamd
   - spamc
-  # Apart pakket sinds Debian 13 (bevat sa-compile)
+  # Separate package since Debian 13 (contains sa-compile)
   - sa-compile
 
 # OpenDKIM packages
@@ -78,10 +78,10 @@ mailserver_php_packages:
 mailserver_apache_service_name: "apache2"
 
 # -----------------------------------------------------------
-# Versies draaiend op de productieserver (peilen voor upstream)
-# Documentatie/doelbeelden; losse punt-upgrades via unattended-upgrades
-# worden niet tegengewerkt. Bij het vastpinnen (bv. voor reproducibility)
-# kunnen deze variabelen gebruikt worden als `package=version`-pins.
+# Versions running on the production server (targets for upstream)
+# Documentation/goal values; point upgrades via unattended-upgrades
+# are not hindered. When pinning (e.g. for reproducibility)
+# these variables can be used as `package=version` pins.
 # -----------------------------------------------------------
 mailserver_postfix_version: "3.10.13"
 mailserver_dovecot_version: "2.4.1"

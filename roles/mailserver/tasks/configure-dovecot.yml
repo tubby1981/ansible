@@ -21,11 +21,14 @@
   ansible.builtin.command: dovecot --version
   register: mailserver_dovecot_version
   changed_when: false
+  # Read-only probe; the command module has no check-mode support, so it
+  # must run in --check mode too, or .stdout is undefined below.
+  check_mode: false
   tags: [dovecot, imap, pop3]
 
 - name: Determine dovecot SQL syntax
   ansible.builtin.set_fact:
-    mailserver_dovecot_sql_v2: "{{ mailserver_dovecot_version.stdout is version('2.4', '>=') }}"
+    mailserver_dovecot_sql_v2: "{{ (mailserver_dovecot_version.stdout | default('0')) is version('2.4', '>=') }}"
   tags: [dovecot, imap, pop3]
 
 - name: Debug Dovecot version detection

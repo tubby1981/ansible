@@ -3,7 +3,7 @@
 
 # 3. Setup a Database
 - name: Create PostfixAdmin MySQL database
-  community.mysql.mysql_db:
+  ansible.mysql.mysql_db:
     name: "{{ mailserver_db_name }}"
     state: present
     encoding: utf8mb4
@@ -12,7 +12,7 @@
   register: mailserver_db_created
 
 - name: Create PostfixAdmin MySQL user
-  community.mysql.mysql_user:
+  ansible.mysql.mysql_user:
     name: "{{ mailserver_db_user }}"
     password: "{{ mailserver_db_password }}"
     priv: "{{ mailserver_db_name }}.*:ALL"

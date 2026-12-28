@@ -35,14 +35,14 @@
 - name: Package installation tasks (Debian/Ubuntu)
   when: foomuuri_install_method_resolved == "package"
   block:
-    - name: Install python3-debian (vereist door deb822_repository)
+    - name: Install python3-debian (required by deb822_repository)
       ansible.builtin.apt:
         name: python3-debian
         state: present
       when: ansible_facts['distribution'] == 'Debian'
 
-    # Migratie: verwijder het oude .list-bestand van apt_repository, anders
-    # wordt de repo dubbel gedefinieerd (.list + .sources).
+    # Migration: remove the old .list file created by apt_repository, otherwise
+    # the repo will be defined twice (.list + .sources).
     - name: Find legacy backports APT list file (migrated to deb822)
       ansible.builtin.find:
         paths: /etc/apt/sources.list.d
@@ -90,7 +90,7 @@
         - foomuuri_aur_helper_check.rc == 0
         - foomuuri_aur_helper in ['yay', 'paru', 'trizen']
       become: true
-      become_user: "{{ ansible_user_id }}"
+      become_user: "{{ ansible_facts['user_id'] }}"
 
     - name: Manual AUR installation with makepkg
       when: foomuuri_aur_helper_check.rc != 0 or foomuuri_aur_helper == 'makepkg'
@@ -113,7 +113,7 @@
             makepkg --noconfirm
           changed_when: false
           become: true
-          become_user: "{{ ansible_user_id }}"
+          become_user: "{{ ansible_facts['user_id'] }}"
 
         - name: Find built package
           ansible.builtin.find:

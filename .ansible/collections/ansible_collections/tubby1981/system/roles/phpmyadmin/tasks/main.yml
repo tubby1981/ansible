@@ -35,7 +35,8 @@
 
     - name: Set PHP version from facts
       ansible.builtin.set_fact:
-        phpmyadmin_php_version: "{{ ansible_local.php.version | default('8.1') }}"
+      # php.fact has section [php], so the custom-fact path is php.php.version (filename + section)
+        phpmyadmin_php_version: "{{ ansible_facts['ansible_local']['php']['php']['version'] | default('8.1') }}"
       when: phpmyadmin_php_facts.stat.exists
 
     - name: Display detected PHP version
@@ -127,4 +128,4 @@
 
     - name: Display installation status
       ansible.builtin.debug:
-        msg: "phpMyAdmin successfully installed on {{ ansible_fqdn }} - accessible at /{{ phpmyadmin_url_path }}"
+        msg: "phpMyAdmin successfully installed on {{ ansible_facts['fqdn'] }} - accessible at /{{ phpmyadmin_url_path }}"

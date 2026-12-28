@@ -15,7 +15,7 @@ sudo dnf install ansible
 
 2. **Install required Ansible collections**:
 ```bash
-ansible-galaxy collection install community.mysql
+ansible-galaxy collection install ansible.mysql
 ```
 
 3. **Verify connectivity to target hosts**:

@@ -57,6 +57,11 @@
     name: clamav-daemon
     state: restarted
 
+- name: Restart clamav-freshclam
+  ansible.builtin.systemd:
+    name: clamav-freshclam
+    state: restarted
+
 - name: Restart clamav-milter
   ansible.builtin.systemd:
     name: clamav-milter
