@@ -2,13 +2,13 @@
 host_vars/**/*.yml
 group_vars/**/*.yml
 inventory/**/*.yml
-vaults/*.yml
+**/vault/*.yml
 
 # Keep placeholder files
 !host_vars/keep
 !group_vars/keep
 !inventory/keep
-!vaults/keep
+!**/vault/keep
 
 # Collection build artefacts
 *.tar.gz

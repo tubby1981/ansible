@@ -5,6 +5,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+
+- Vault files (`vault/*.yml`) are no longer tracked by git; only the
+  `vault/keep` placeholders remain. The `.gitignore` rules were fixed
+  (a `vaults/` typo meant they never matched). The README now documents
+  how to create and use the vaults.
+
 ## [1.0.7] — 2026-12-28
 
 Repository-wide sync toward an idempotent, reproducible production stack:

@@ -7,6 +7,59 @@
 
 Ansible collection for Linux system management featuring advanced nftables-based firewall automation, Apache web server management with Let's Encrypt SSL, database server configuration, Hetzner Cloud network optimization, and production-ready mail server deployment.
 
+## 🔐 Secrets and vaults
+
+This repository **never tracks real secrets**. Only the `vault/keep`
+placeholder files are committed; the actual vault files are
+ansible-vault encrypted, created locally, and ignored by git
+(`**/vault/*.yml`).
+
+### Required files and which playbooks load them
+
+| File                  | Loaded by                                             | Typical contents                                                                                                     |
+|-----------------------|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|
+| `vault/databases.yml` | `mariadb.yml`, `mailserver.yml`, `postfixadmin.yml`, `roundcube.yml` | MariaDB root/replication passwords and database user passwords (`vault_mariadb_root_password`, `vault_replication_password`, `vault_handigerecepten_db_password`, `vault_debron_urk_password`, `vault_postfixadmin_db_password`, `vault_roundcube_db_password`) |
+| `vault/mail.yml`      | `mailserver.yml`, `postfixadmin.yml`, `roundcube.yml` | PostfixAdmin setup/admin passwords (`vault_postfixadmin_setup_password`, optional `vault_postfixadmin_setup_password_hash`, `vault_postfixadmin_admin_password`), Roundcube `des_key`, optional Postfix relay credentials (`vault_postfix_relay_host/username/password`) |
+| `vault/hetzner.yml`   | `hetzner_network_override.yml`                        | Hetzner Cloud API token (`vault_hetzner_api_token`)                                                                  |
+
+> The exact grouping is flexible: what matters is that every key lives in
+> one of the files loaded by the playbook that uses it (second column).
+
+### Creating the vaults
+
+```bash
+# Create an encrypted vault file interactively:
+ansible-vault create vault/databases.yml
+ansible-vault create vault/mail.yml
+ansible-vault create vault/hetzner.yml
+
+# Or encrypt an existing plain file in place:
+ansible-vault encrypt vault/databases.yml
+```
+
+Example content of `vault/databases.yml`:
+
+```yaml
+vault_mariadb_root_password: "..."
+vault_replication_password: "..."
+vault_handigerecepten_db_password: "..."
+vault_debron_urk_password: "..."
+vault_postfixadmin_db_password: "..."
+vault_roundcube_db_password: "..."
+```
+
+### Providing the vault password
+
+```bash
+# Prompt once per run:
+ansible-playbook -i inventory/hosts.yml mariadb.yml --ask-vault-pass
+
+# Or use a password file (keep it outside the repository):
+ansible-playbook -i inventory/hosts.yml mariadb.yml --vault-password-file ~/.vault-pass
+```
+
+Rotate a vault at any time with `ansible-vault rekey <file>`.
+
 ## 📦 Included Roles
 
 ### foomuuri
