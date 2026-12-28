@@ -14,6 +14,9 @@ vaults/*.yml
 *.tar.gz
 MANIFEST.json
 
+# Local notes (bevatten serverspecifieke informatie; niet committen)
+MIGRATION.md
+
 # Python cache
 **/__pycache__/
 *.py[cod]
@@ -43,3 +46,6 @@ Thumbs.db
 .idea/
 .zed/
 .zed/*
+
+# Backup-script (bevat Gitea-/omgevingsinfo) blijft lokaal
+backup-to-gitea.sh

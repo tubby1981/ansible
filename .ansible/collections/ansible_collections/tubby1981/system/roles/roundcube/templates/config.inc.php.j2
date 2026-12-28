@@ -84,9 +84,6 @@ $config['htmleditor'] = 1;
 $config['draft_autosave'] = 60;
 $config['compose_responses_static'] = false;
 
-// Security headers
-$config['x_frame_options'] = 'sameorigin';
-
 // Performance
 $config['enable_caching'] = true;
 $config['messages_cache'] = 'db';
@@ -119,8 +116,3 @@ $config['auto_create_user'] = true;
 $config['login_autocomplete'] = 2;
 $config['mail_domain'] = '';
 $config['username_domain'] = '';
-
-// Prevent clickjacking
-$config['x_frame_options'] = 'sameorigin';
-
-return $config;

@@ -1,8 +1,8 @@
 ---
 # tasks file for foomuuri
 - name: Include OS-specific variables
-  ansible.builtin.include_vars: "{{ ansible_distribution }}.yml"
-  when: ansible_distribution in ['Debian', 'Ubuntu', 'Archlinux']
+  ansible.builtin.include_vars: "{{ ansible_facts['distribution'] }}.yml"
+  when: ansible_facts['distribution'] in ['Debian', 'Ubuntu', 'Archlinux']
 
 - name: Check if Foomuuri should be installed
   ansible.builtin.fail:
@@ -12,7 +12,7 @@
 - name: Check OS compatibility
   ansible.builtin.fail:
     msg: "This role supports Debian, Ubuntu, and Arch Linux only"
-  when: ansible_distribution not in ['Debian', 'Ubuntu', 'Archlinux']
+  when: ansible_facts['distribution'] not in ['Debian', 'Ubuntu', 'Archlinux']
 
 - name: Install Foomuuri
   ansible.builtin.include_tasks: install.yml

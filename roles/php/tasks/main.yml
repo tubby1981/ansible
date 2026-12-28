@@ -10,16 +10,16 @@
   when: php_install_enabled
   block:
     - name: Include OS-specific variables
-      ansible.builtin.include_vars: "{{ ansible_os_family }}.yml"
+      ansible.builtin.include_vars: "{{ ansible_facts['os_family'] }}.yml"
 
     - name: Include repository setup tasks
-      ansible.builtin.include_tasks: "setup-{{ ansible_os_family }}.yml"
+      ansible.builtin.include_tasks: "setup-{{ ansible_facts['os_family'] }}.yml"
 
     - name: Update apt cache (Debian/Ubuntu)
       ansible.builtin.apt:
         update_cache: true
         cache_valid_time: 3600
-      when: ansible_os_family == "Debian"
+      when: ansible_facts['os_family'] == "Debian"
       changed_when: false
 
     - name: Install PHP packages
@@ -39,6 +39,19 @@
         state: present
       loop: "{{ php_optional_extensions }}"
       when: php_optional_extensions | length > 0
+
+    # Legacy-versionen optioneel removal (default: laten staan)
+    - name: Remove legacy PHP-FPM versions
+      ansible.builtin.apt:
+        name: "php{{ item }}-fpm"
+        state: absent
+        purge: true
+        autoremove: true
+      loop: "{{ php_versions_to_remove }}"
+      when:
+        - ansible_facts['os_family'] == "Debian"
+        - php_versions_to_remove | length > 0
+      notify: Restart PHP-FPM
 
     - name: Ensure PHP session directory exists
       ansible.builtin.file:

@@ -31,7 +31,7 @@
       This role will modify network configuration on: {{ inventory_hostname }}
 
       Current configuration:
-        IPv4: {{ ansible_default_ipv4.address | default('N/A') }}
+        IPv4: {{ ansible_facts['default_ipv4'].address | default('N/A') }}
         IPv6: {{ ansible_default_ipv6.address | default('N/A') }}
 
       New configuration:

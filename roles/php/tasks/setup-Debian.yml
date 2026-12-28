@@ -1,10 +1,15 @@
 ---
 # Repository setup for Debian-based systems
+#
+# LET OP: ansible.builtin.apt_key en ansible.builtin.apt_repository zijn
+# deprecated (verwijdering in ansible-core 2.25). Deze role gebruikt
+# daarom het deb822-formaat (.sources) via ansible.builtin.deb822_repository.
+# Deb822-repo's definiëren ook Signed-By, zodat apt_key niet meer nodig is.
 
 - name: Detect if system is Debian or Ubuntu
   ansible.builtin.set_fact:
-    php_is_debian: "{{ ansible_distribution == 'Debian' }}"
-    php_is_ubuntu: "{{ ansible_distribution == 'Ubuntu' }}"
+    php_is_debian: "{{ ansible_facts['distribution'] == 'Debian' }}"
+    php_is_ubuntu: "{{ ansible_facts['distribution'] == 'Ubuntu' }}"
 
 - name: Install required packages for repository management
   ansible.builtin.apt:
@@ -13,28 +18,28 @@
       - ca-certificates
       - lsb-release
       - gnupg
+      # Vereist door deb822_repository
+      - python3-debian
     state: present
     update_cache: true
 
-# Ubuntu PPA setup
+# Ubuntu PPA setup (deb822-formaat; signing key via keyserver-URL)
 - name: Add PHP PPA repository for Ubuntu
   when:
     - php_enable_ppa | bool
     - php_is_ubuntu
   block:
-    - name: Add PHP PPA signing key
-      ansible.builtin.apt_key:
-        keyserver: keyserver.ubuntu.com
-        id: 4F4EA0AAE5267A6C
+    - name: Add PHP PPA repository (deb822)
+      ansible.builtin.deb822_repository:
+        name: ondrej-php
+        types: deb
+        uris: "{{ php_ppa_uri }}"
+        suites: "{{ ansible_facts['distribution_release'] }}"
+        components: [main]
+        signed_by: "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x4F4EA0AAE5267A6C"
         state: present
 
-    - name: Add PHP PPA repository
-      ansible.builtin.apt_repository:
-        repo: "{{ php_ppa_repository }}"
-        state: present
-        update_cache: true
-
-# Debian Sury repository setup
+# Debian Sury repository setup (deb822-formaat)
 - name: Add PHP Sury repository for Debian
   when:
     - php_enable_ppa | bool
@@ -46,12 +51,30 @@
         dest: /usr/share/keyrings/php-sury-archive-keyring.gpg
         mode: '0644'
 
-    - name: Add Sury PHP repository
-      ansible.builtin.apt_repository:
-        repo: "deb [signed-by=/usr/share/keyrings/php-sury-archive-keyring.gpg] https://packages.sury.org/php/ {{ ansible_distribution_release }} main"
+    # Migratie: verwijder het oude .list-bestand van apt_repository,
+    # anders wordt de repo dubbel gedefinieerd (.list + .sources).
+    - name: Remove legacy Sury APT list file (migrated to deb822)
+      ansible.builtin.file:
+        path: /etc/apt/sources.list.d/php-sury.list
+        state: absent
+
+    - name: Add Sury PHP repository (deb822)
+      ansible.builtin.deb822_repository:
+        name: php-sury
+        types: deb
+        uris: https://packages.sury.org/php/
+        suites: "{{ ansible_facts['distribution_release'] }}"
+        components: [main]
+        signed_by: /usr/share/keyrings/php-sury-archive-keyring.gpg
         state: present
-        filename: php-sury
-        update_cache: true
+
+# Equivalent van de oude `update_cache: true` op apt_repository: verse
+# package lijnen direct na het toevoegen van de repo.
+- name: Update APT cache after repository changes
+  ansible.builtin.apt:
+    update_cache: true
+  changed_when: false
+  when: php_enable_ppa | bool
 
 - name: Display repository information
   ansible.builtin.debug:

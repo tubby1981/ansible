@@ -1,6 +1,6 @@
 ---
 - name: Load OS-specific variables
-  ansible.builtin.include_vars: "{{ ansible_os_family }}.yml"
+  ansible.builtin.include_vars: "{{ ansible_facts['os_family'] }}.yml"
 
 - name: Install Roundcube-specific PHP extensions
   ansible.builtin.package:
@@ -40,21 +40,75 @@
     path: "{{ roundcube_install_dir }}/index.php"
   register: roundcube_installed
 
-- name: Download Roundcube
+- name: Read installed Roundcube version (VERSION file)
+  ansible.builtin.slurp:
+    src: "{{ roundcube_install_dir }}/VERSION"
+  register: roundcube_installed_version_file
+  failed_when: false
+
+- name: Set installed Roundcube version fact
+  ansible.builtin.set_fact:
+    roundcube_installed_version: >-
+      {{ (roundcube_installed_version_file.content | b64decode | trim)
+         if roundcube_installed_version_file.content is defined
+         else '0' }}
+
+- name: Decide whether Roundcube needs an upgrade
+  ansible.builtin.set_fact:
+    roundcube_needs_upgrade: >-
+      {{ roundcube_installed.stat.exists
+         and roundcube_installed_version is version(roundcube_version, '<') }}
+
+# ---------------------------------------------------------------------
+# Backups vóór elke upgrade (DB + config)
+# ---------------------------------------------------------------------
+- name: Ensure backup directory exists
+  ansible.builtin.file:
+    path: "{{ roundcube_backup_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0700'
+  when: roundcube_needs_upgrade
+
+- name: Backup Roundcube database (before upgrade)
+  ansible.builtin.shell:
+    cmd: >-
+      mysqldump --single-transaction --quick {{ roundcube_database_name }}
+      > {{ roundcube_backup_dir }}/roundcube-{{ ansible_facts['date_time'].epoch }}.sql
+    creates: "{{ roundcube_backup_dir }}/roundcube-{{ ansible_facts['date_time'].epoch }}.sql"
+  when:
+    - roundcube_needs_upgrade
+    - roundcube_database_type == "mysql"
+  changed_when: true
+
+- name: Backup Roundcube config file (before upgrade)
+  ansible.builtin.copy:
+    src: "{{ roundcube_install_dir }}/config/config.inc.php"
+    dest: "{{ roundcube_backup_dir }}/config.inc.php.{{ ansible_facts['date_time'].epoch }}"
+    remote_src: true
+    mode: '0600'
+  when:
+    - roundcube_needs_upgrade
+    - roundcube_installed.stat.exists
+
+# ---------------------------------------------------------------------
+# Installatie / upgrade uit upstream-tarball (checksum geverifieerd)
+# ---------------------------------------------------------------------
+- name: Download Roundcube (checksum-verified)
   ansible.builtin.get_url:
     url: "{{ roundcube_download_url }}"
     dest: "{{ roundcube_temp_dir }}/roundcube.tar.gz"
+    checksum: "sha256:{{ roundcube_download_checksum }}"
     mode: '0644'
-  register: roundcube_download
-  when: not roundcube_installed.stat.exists
+  when: not roundcube_installed.stat.exists or roundcube_needs_upgrade
 
 - name: Extract Roundcube
   ansible.builtin.unarchive:
     src: "{{ roundcube_temp_dir }}/roundcube.tar.gz"
     dest: "{{ roundcube_temp_dir }}"
     remote_src: true
-    creates: "{{ roundcube_temp_dir }}/roundcubemail-{{ roundcube_version }}"
-  when: not roundcube_installed.stat.exists
+  when: not roundcube_installed.stat.exists or roundcube_needs_upgrade
 
 - name: Create installation directory
   ansible.builtin.file:
@@ -64,12 +118,12 @@
     group: "{{ roundcube_group }}"
     mode: '0755'
 
-- name: Copy Roundcube files to installation directory
+- name: Copy Roundcube files to installation directory (install or upgrade)
   ansible.posix.synchronize:
     src: "{{ roundcube_temp_dir }}/roundcubemail-{{ roundcube_version }}/"
     dest: "{{ roundcube_install_dir }}/"
   delegate_to: "{{ inventory_hostname }}"
-  when: not roundcube_installed.stat.exists
+  when: not roundcube_installed.stat.exists or roundcube_needs_upgrade
 
 - name: Set correct ownership after copy
   ansible.builtin.file:
@@ -77,7 +131,7 @@
     owner: "{{ roundcube_user }}"
     group: "{{ roundcube_group }}"
     recurse: true
-  when: not roundcube_installed.stat.exists
+  when: not roundcube_installed.stat.exists or roundcube_needs_upgrade
 
 - name: Create logs directory
   ansible.builtin.file:
@@ -118,6 +172,9 @@
   become_user: "{{ roundcube_user }}"
   when: roundcube_install_composer_deps
 
+# ---------------------------------------------------------------------
+# Database: aanmaken, initialiseren en (beveiligd) migreren
+# ---------------------------------------------------------------------
 - name: Create Roundcube database
   community.mysql.mysql_db:
     name: "{{ roundcube_database_name }}"
@@ -162,6 +219,42 @@
     - roundcube_database_type == "mysql"
     - roundcube_db_check.rowcount is defined
     - roundcube_db_check.rowcount[0] == 0
+
+- name: Query current Roundcube DB schema version
+  community.mysql.mysql_query:
+    login_db: "{{ roundcube_database_name }}"
+    login_unix_socket: /var/run/mysqld/mysqld.sock
+    query: "SELECT value FROM system WHERE name = 'roundcube-version'"
+  register: roundcube_schema_version_result
+  when:
+    - roundcube_database_type == "mysql"
+    - roundcube_db_check.rowcount is defined
+    - roundcube_db_check.rowcount[0] | int > 0
+  changed_when: false
+  failed_when: false
+
+- name: Set current Roundcube DB schema version fact
+  ansible.builtin.set_fact:
+    roundcube_db_schema_version: >-
+      {{ (roundcube_schema_version_result.query_result[0][0][0] | string)
+         if (roundcube_schema_version_result.query_result is defined
+             and roundcube_schema_version_result.query_result | length > 0
+             and roundcube_schema_version_result.query_result[0] | length > 0)
+         else '0' }}
+  when: roundcube_database_type == "mysql"
+
+# Migratie alleen bij ouder schema; herhaling = no-op.
+- name: Run Roundcube database migration (updatedb.sh)
+  ansible.builtin.command:
+    cmd: php bin/updatedb.sh --package=roundcube --dir=SQL
+    chdir: "{{ roundcube_install_dir }}"
+  when:
+    - roundcube_database_type == "mysql"
+    - roundcube_db_schema_version is defined
+    - roundcube_db_schema_version != '0'
+    - roundcube_db_schema_version is version(roundcube_version, '<')
+  changed_when: true
+  notify: Restart webserver
 
 - name: Set correct permissions on Roundcube directory
   ansible.builtin.file:

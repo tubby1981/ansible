@@ -52,6 +52,22 @@ apache_modules_enabled:
   - php8.4
 
 # -------------------------------------------------
+# IP-allowlist (bijv. HERMES beheernet) voor SSL-vhosts
+#   Gebruik per vhost: ssl_ip_allowlist: "{{ hermes_allowed_ips }}"
+#   Poort 80 blijft open (redirect + LE-challenge); alleen 443
+#   wordt afgeschermd via een RequireAny-blok.
+# -------------------------------------------------
+hermes_allowed_ips: []
+#  - "213.233.192.3"
+#  - "2001:9e0:8600:a00::/56"
+
+# -------------------------------------------------
+# Optionele modules (config-only; default uit)
+# -------------------------------------------------
+apache_enable_http2: false
+apache_enable_expires: false
+
+# -------------------------------------------------
 # Virtual hosts (override in host_vars or group_vars)
 #   - server_name      : DNS name or IP
 #   - document_root    : path to website files

@@ -48,8 +48,16 @@
     CustomLog ${APACHE_LOG_DIR}/{{ item.server_name }}_access.log combined
 
 {% if item.with_letsencrypt %}
+{% if item.http_redirect | default(false) %}
+    # HTTP→HTTPS redirect; het ACME-challenge-pad blijft bereikbaar
+    # (poort 80 moet open blijven voor Let's Encrypt HTTP-01).
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+    RewriteRule ^/(.*)$ https://%{SERVER_NAME}/$1 [R=301,L]
+{% else %}
     # Let’s Encrypt will inject redirects when certificate is issued
     # DO NOT add manual redirects here.
+{% endif %}
 {% else %}
     {% if item.redirect_https | default(false) and item.ssl | default(false) %}
     RewriteEngine On
@@ -122,7 +130,7 @@
     Header always set Strict-Transport-Security "max-age=31536000"
 
     ErrorLog ${APACHE_LOG_DIR}/{{ item.server_name }}_ssl_error.log
-    CustomLog ${APACHE_LOG_DIR}}/{{ item.server_name }}_ssl_access.log combined
+    CustomLog ${APACHE_LOG_DIR}/{{ item.server_name }}_ssl_access.log combined
 
 {% if item.rewrite_rules is defined and (item.rewrite_rules | length > 0) %}
     # HTTPS custom rewrite rules

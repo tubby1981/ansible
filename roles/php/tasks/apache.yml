@@ -6,7 +6,7 @@
     name: "php{{ php_version }}"
     state: present
   notify: Restart Apache
-  when: ansible_os_family == "Debian"
+  when: ansible_facts['os_family'] == "Debian"
 
 - name: Configure Apache to use PHP-FPM
   ansible.builtin.template:
@@ -18,7 +18,7 @@
   notify: Restart Apache
   when:
     - php_fpm_enabled
-    - ansible_os_family == "Debian"
+    - ansible_facts['os_family'] == "Debian"
 
 - name: Enable PHP-FPM configuration in Apache
   ansible.builtin.command:
@@ -27,4 +27,4 @@
   notify: Restart Apache
   when:
     - php_fpm_enabled
-    - ansible_os_family == "Debian"
+    - ansible_facts['os_family'] == "Debian"

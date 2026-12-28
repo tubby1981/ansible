@@ -40,12 +40,12 @@
 
 - name: Get current network configuration from Ansible facts
   ansible.builtin.set_fact:
-    hetzner_network_override_ipv4_address: "{{ ansible_default_ipv4.address }}"
-    hetzner_network_override_ipv4_gateway: "{{ ansible_default_ipv4.gateway }}"
+    hetzner_network_override_ipv4_address: "{{ ansible_facts['default_ipv4'].address }}"
+    hetzner_network_override_ipv4_gateway: "{{ ansible_facts['default_ipv4'].gateway }}"
   when:
     - hetzner_network_override_ipv4_address == "" or hetzner_network_override_force_detection | bool
-    - ansible_default_ipv4 is defined
-    - ansible_default_ipv4.address is defined
+    - ansible_facts['default_ipv4'] is defined
+    - ansible_facts['default_ipv4'].address is defined
 
 - name: Get IPv6 configuration from Ansible facts
   ansible.builtin.set_fact:

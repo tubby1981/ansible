@@ -1,28 +1,55 @@
 # {{ ansible_managed }}
-# SSL VirtualHost configuration for {{ item.item.server_name }}
-# Generated for DNS-01 Let's Encrypt challenge
+# SSL VirtualHost configuration for {{ (item.item | default(item)).server_name }}
+# Generated for Let's Encrypt (DNS-01 of Ansible-beheerd HTTP-01 SSL-vhost)
 
-<VirtualHost {{ apache_listen_addresses | join(' ') }}:{{ item.item.ssl_port | default(443) }}>
-    ServerName {{ item.item.server_name }}
-{% if item.item.aliases is defined and item.item.aliases | length > 0 %}
-{% for alias in item.item.aliases %}
+{# Werkt zowel als loop over certbot-results (item.item) als directe vhosts #}
+{% set vh = item.item | default(item) %}
+
+<VirtualHost {{ apache_listen_addresses | join(' ') }}:{{ vh.ssl_port | default(443) }}>
+    ServerName {{ vh.server_name }}
+{% if vh.aliases is defined and vh.aliases | length > 0 %}
+{% for alias in vh.aliases %}
     ServerAlias {{ alias }}
 {% endfor %}
 {% endif %}
 
-    DocumentRoot {{ item.item.document_root | default(apache_document_root) }}
+{% if apache_enable_http2 %}
+    Protocols h2 http/1.1
+{% endif %}
 
-    <Directory {{ item.item.document_root | default(apache_document_root) }}>
+    DocumentRoot {{ vh.document_root | default(apache_document_root) }}
+
+{# ============================================================
+   IP-allowlist (bijv. HERMES) — alleen op poort 443.
+   Standaard: Require all granted; bij ssl_ip_allowlist een
+   RequireAny-blok (plus loopback).
+   ============================================================ #}
+{% set ssl_allowlist = vh.ssl_ip_allowlist | default([]) %}
+{% if ssl_allowlist | length > 0 %}
+    <Directory {{ vh.document_root | default(apache_document_root) }}>
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        <RequireAny>
+{% for ip in ssl_allowlist %}
+            Require ip {{ ip }}
+{% endfor %}
+            Require ip 127.0.0.1
+            Require ip ::1
+        </RequireAny>
+    </Directory>
+{% else %}
+    <Directory {{ vh.document_root | default(apache_document_root) }}>
         Options -Indexes +FollowSymLinks
         AllowOverride All
         Require all granted
     </Directory>
+{% endif %}
 
 {# ============================  
    URL / DIRECTORY PROTECTION  
    ============================ #}
 
-{% set protections = item.url_protection | default(apache_security_restrictions | default([])) %}
+{% set protections = vh.url_protection | default(apache_security_restrictions | default([])) %}
 
 {% for rule in protections %}
     <Location "{{ rule.path }}">
@@ -39,8 +66,8 @@
 
     # SSL Configuration - Let's Encrypt certificates
     SSLEngine on
-    SSLCertificateFile /etc/letsencrypt/live/{{ item.item.server_name }}/fullchain.pem
-    SSLCertificateKeyFile /etc/letsencrypt/live/{{ item.item.server_name }}/privkey.pem
+    SSLCertificateFile /etc/letsencrypt/live/{{ vh.server_name }}/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/{{ vh.server_name }}/privkey.pem
 
     # Modern SSL configuration
     SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
@@ -56,17 +83,17 @@
     Header always set X-Content-Type-Options "nosniff"
 
     # Error and access logs
-    ErrorLog {{ apache_log_dir | default('/var/log/apache2') }}/{{ item.server_name }}_ssl_error.log
-    CustomLog {{ apache_log_dir | default('/var/log/apache2') }}/{{ item.server_name }}_ssl_access.log combined
+    ErrorLog {{ apache_log_dir | default('/var/log/apache2') }}/{{ vh.server_name }}_ssl_error.log
+    CustomLog {{ apache_log_dir | default('/var/log/apache2') }}/{{ vh.server_name }}_ssl_access.log combined
 
-{% if item.item.redirect_https %}
+{% if vh.redirect_https | default(false) %}
     # Redirect HTTP to HTTPS (for DNS-01 challenge)
     # Note: HTTP VirtualHost should have a redirect as well
 {% endif %}
 
-{% if item.item.rewrite_rules is defined and item.item.rewrite_rules | length > 0 %}
+{% if vh.rewrite_rules is defined and vh.rewrite_rules | length > 0 %}
     # Custom rewrite rules
-{% for rule in item.item.rewrite_rules %}
+{% for rule in vh.rewrite_rules %}
     {{ rule }}
 {% endfor %}
 {% endif %}

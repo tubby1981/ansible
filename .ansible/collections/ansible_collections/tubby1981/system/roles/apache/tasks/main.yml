@@ -3,7 +3,7 @@
 # Apache Role – Main Tasks
 # -------------------------------------------------
 - name: "Include OS-specific variables (optional)"
-  ansible.builtin.include_vars: "{{ ansible_os_family }}.yml"
+  ansible.builtin.include_vars: "{{ ansible_facts['os_family'] }}.yml"
   failed_when: false
   tags: [apache, configuration]
 # --------------------------------------------------------------------
@@ -27,7 +27,7 @@
     mode: '0644'
   when:
     - apache_enabled
-    - ansible_os_family == "Debian"
+    - ansible_facts['os_family'] == "Debian"
   tags: [apache, configuration]
 - name: Ensure Apache runtime directory exists
   ansible.builtin.file:
@@ -38,7 +38,7 @@
     mode: '0755'
   when:
     - apache_enabled
-    - ansible_os_family == "Debian"
+    - ansible_facts['os_family'] == "Debian"
   tags: [apache, configuration]
 - name: Ensure Apache lock directory exists
   ansible.builtin.file:
@@ -49,7 +49,7 @@
     mode: '0755'
   when:
     - apache_enabled
-    - ansible_os_family == "Debian"
+    - ansible_facts['os_family'] == "Debian"
   tags: [apache, configuration]
 # --------------------------------------------------------------------
 # 3. Deploy main Apache configuration and ports.conf
@@ -85,7 +85,7 @@
   notify: Restart apache
   when:
     - apache_enabled
-    - ansible_os_family == "Debian"
+    - ansible_facts['os_family'] == "Debian"
   tags: [apache, configuration, security]
 - name: Enable security configuration
   ansible.builtin.file:
@@ -94,7 +94,7 @@
     state: link
   when:
     - apache_enabled
-    - ansible_os_family == "Debian"
+    - ansible_facts['os_family'] == "Debian"
   notify: Restart apache
   tags: [apache, configuration, security]
 # --------------------------------------------------------------------
@@ -107,7 +107,20 @@
   loop: "{{ apache_modules_enabled }}"
   when:
     - apache_enabled
-    - ansible_os_family == "Debian"
+    - ansible_facts['os_family'] == "Debian"
+  notify: Restart apache
+  tags: [apache, modules]
+- name: Enable optional Apache modules (http2, expires)
+  community.general.apache2_module:
+    name: "{{ item }}"
+    state: present
+  loop: >-
+    {{ (['http2'] if apache_enable_http2 else [])
+       + (['expires'] if apache_enable_expires else []) }}
+  when:
+    - apache_enabled
+    - ansible_facts['os_family'] == "Debian"
+    - apache_enable_http2 or apache_enable_expires
   notify: Restart apache
   tags: [apache, modules]
 - name: Enable ssl module when SSL ports or ssl vhosts are defined
@@ -117,7 +130,7 @@
   when:
     - apache_enabled
     - (apache_ssl_ports | length) > 0 or (apache_vhosts | selectattr('ssl','defined') | list | length) > 0
-    - ansible_os_family == "Debian"
+    - ansible_facts['os_family'] == "Debian"
   notify: Restart apache
   tags: [apache, modules, ssl]
 # --------------------------------------------------------------------
@@ -167,7 +180,7 @@
   failed_when: false
   when:
     - apache_enabled
-    - ansible_os_family == "Debian"
+    - ansible_facts['os_family'] == "Debian"
   tags: [apache, validation]
 - name: Display Apache configuration test results
   ansible.builtin.debug:
@@ -282,7 +295,7 @@
     msg: |
       ❌ Let's Encrypt cannot proceed: DNS records are missing!
 
-      Verify that all domains correctly point to {{ ansible_default_ipv4.address | default('this server') }}.
+      Verify that all domains correctly point to {{ ansible_facts['default_ipv4'].address | default('this server') }}.
       Use 'dig' or 'nslookup' to verify DNS configuration.
   when:
     - apache_certbot_enabled
@@ -361,6 +374,9 @@
     - apache_certbot_challenge_method == "http"
     - (item.enabled | default(true))
     - (item.with_letsencrypt | default(false))
+    # Vhosts met Ansible-beheerd SSL-vhost krijgen hun certificaat via
+    # certonly/webroot hieronder (zodat het SSL-vhost zelf templatable blijft).
+    - not (item.ssl_vhost_managed_by_ansible | default(false))
   register: apache_certbot_result_http
   changed_when: "'Congratulations' in apache_certbot_result_http.stdout or 'Successfully received certificate' in apache_certbot_result_http.stdout"
   failed_when: apache_certbot_result_http.rc != 0 and 'Certificate not yet due for renewal' not in apache_certbot_result_http.stdout
@@ -411,6 +427,72 @@
     - not item.skipped | default(false)
   notify: Restart apache
   tags: [certbot, letsencrypt, dns-01]
+# --------------------------------------------------------------------
+# Role-managed SSL vhosts (HTTP-01 + Ansible-beheerd 443-vhost,
+# bijvoorbeeld voor een IP-allowlist via RequireAny)
+# --------------------------------------------------------------------
+- name: Select vhosts with Ansible-managed SSL vhost
+  ansible.builtin.set_fact:
+    apache_managed_ssl_vhosts: >-
+      {{ apache_vhosts
+         | selectattr('ssl_vhost_managed_by_ansible', 'defined')
+         | selectattr('ssl_vhost_managed_by_ansible', 'equalto', true)
+         | list }}
+  tags: [certbot, letsencrypt, vhosts]
+- name: Check Let's Encrypt certificates (role-managed SSL vhosts)
+  ansible.builtin.stat:
+    path: "/etc/letsencrypt/live/{{ item.server_name }}/fullchain.pem"
+  loop: "{{ apache_managed_ssl_vhosts }}"
+  loop_control:
+    label: "{{ item.server_name }}"
+  when: apache_certbot_enabled
+  register: apache_managed_ssl_cert_stat
+  tags: [certbot, letsencrypt, vhosts]
+- name: "Request Let's Encrypt certificate (HTTP-01 webroot) for role-managed SSL vhosts"
+  ansible.builtin.command: >-
+    certbot certonly
+      --webroot
+      -w {{ item.item.document_root | default(apache_document_root) }}
+      --non-interactive
+      --agree-tos
+      --email {{ apache_certbot_email }}
+      --domains {{ ([item.item.server_name] + (item.item.aliases | default([]))) | join(',') }}
+  loop: "{{ apache_managed_ssl_cert_stat.results | default([]) }}"
+  when:
+    - apache_certbot_enabled
+    - apache_certbot_challenge_method == "http"
+    - not item.stat.exists
+    - not item.skipped | default(false)
+  register: apache_managed_ssl_certbot
+  changed_when: "'Certificate not yet due for renewal' not in apache_managed_ssl_certbot.stdout"
+  failed_when: >-
+    apache_managed_ssl_certbot.rc != 0
+    and 'Certificate not yet due for renewal' not in apache_managed_ssl_certbot.stdout
+  tags: [certbot, letsencrypt, vhosts]
+- name: Deploy role-managed SSL vhosts
+  ansible.builtin.template:
+    src: vhost-ssl.conf.j2
+    dest: "{{ apache_sites_available_dir }}/{{ item.server_name }}-le-ssl.conf"
+    owner: root
+    group: root
+    mode: '0644'
+  loop: "{{ apache_managed_ssl_vhosts }}"
+  when:
+    - apache_certbot_enabled
+    - (item.enabled | default(true))
+  notify: Restart apache
+  tags: [certbot, letsencrypt, vhosts]
+- name: Enable role-managed SSL vhosts (symlink sites-enabled)
+  ansible.builtin.file:
+    src: "{{ apache_sites_available_dir }}/{{ item.server_name }}-le-ssl.conf"
+    dest: "{{ apache_sites_enabled_dir }}/{{ item.server_name }}-le-ssl.conf"
+    state: link
+  loop: "{{ apache_managed_ssl_vhosts }}"
+  when:
+    - apache_certbot_enabled
+    - (item.enabled | default(true))
+  notify: Restart apache
+  tags: [certbot, letsencrypt, vhosts]
 - name: Display Certbot results
   ansible.builtin.debug:
     msg: |
@@ -433,7 +515,7 @@
   when:
     - apache_certbot_enabled
     - apache_certbot_auto_renew
-    - ansible_service_mgr == "systemd"
+    - ansible_facts['service_mgr'] == "systemd"
   tags: [certbot, renewal]
 - name: Setup automatic certificate renewal (cron)
   ansible.builtin.cron:
@@ -445,5 +527,5 @@
   when:
     - apache_certbot_enabled
     - apache_certbot_auto_renew
-    - ansible_service_mgr != "systemd"
+    - ansible_facts['service_mgr'] != "systemd"
   tags: [certbot, renewal]

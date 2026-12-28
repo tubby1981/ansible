@@ -46,7 +46,7 @@
       ansible.builtin.apt:
         update_cache: true
         cache_valid_time: 3600
-      when: ansible_os_family == "Debian"
+      when: ansible_facts['os_family'] == "Debian"
       changed_when: false
 
     - name: Install phpMyAdmin package
@@ -75,7 +75,7 @@
       ansible.builtin.stat:
         path: "/etc/php/{{ phpmyadmin_php_version }}/apache2/conf.d"
       register: phpmyadmin_php_conf_dir
-      when: ansible_os_family == "Debian"
+      when: ansible_facts['os_family'] == "Debian"
 
     - name: Configure PHP settings for phpMyAdmin
       ansible.builtin.template:
@@ -86,7 +86,7 @@
         mode: '0644'
       notify: Restart webserver
       when:
-        - ansible_os_family == "Debian"
+        - ansible_facts['os_family'] == "Debian"
         - phpmyadmin_php_conf_dir.stat.exists
 
     - name: Configure access restriction for Apache

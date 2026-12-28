@@ -1,13 +1,17 @@
 ---
 # Roundcube version
-roundcube_version: "1.6.7"
+roundcube_version: "1.7.7"
 # Gebruik '>' om de lange URL op te breken en line-length fouten te voorkomen
 roundcube_download_url: >-
   https://github.com/roundcube/roundcubemail/releases/download/{{ roundcube_version }}/roundcubemail-{{ roundcube_version }}-complete.tar.gz
+# sha256 van de upstream-tarball (geverifieerd bij download)
+roundcube_download_checksum: "cc9358a27cda7b3e62c4b6758897bc0f132fe58420d02b2e842be7e10a1dd3fb"
 
 # Installation paths
 roundcube_install_dir: "/var/www/roundcube"
 roundcube_temp_dir: "/tmp/roundcube"
+# Backups (DB + config) vóór elke upgrade
+roundcube_backup_dir: "/var/backups/roundcube"
 
 # Webserver configuration
 roundcube_webserver: "apache"  # apache of nginx
@@ -39,7 +43,7 @@ roundcube_smtp_user: "%u"
 roundcube_smtp_pass: "%p"
 
 # Roundcube default settings
-roundcube_product_name: "Webmail"
+roundcube_product_name: "Handige Recepten Webmail"
 roundcube_support_url: ""
 roundcube_skin: "elastic"
 roundcube_language: "nl_NL"
@@ -65,17 +69,18 @@ roundcube_log_driver: "file"
 roundcube_log_dir: "logs/"
 roundcube_debug_level: 1
 
-# Plugins
+# Plugins (exacte set draaiend op de server; enigma is verwijderd in Roundcube 1.7)
 roundcube_plugins:
   - archive
   - zipdownload
   - managesieve
   - password
-  - enigma
+  - newmail_notifier
+  - vcard_attachments
 
 # Plugin: managesieve
 roundcube_managesieve_enabled: true
-roundcube_managesieve_host: "localhost"
+roundcube_managesieve_host: "mail.handigerecepten.nl"
 roundcube_managesieve_port: 4190
 roundcube_managesieve_usetls: true
 

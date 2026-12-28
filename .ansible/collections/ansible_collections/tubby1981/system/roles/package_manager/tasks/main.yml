@@ -57,7 +57,7 @@
     autoremove: true
   when:
     - package_manager_autoremove_enabled | bool
-    - ansible_os_family == 'Debian'
+    - ansible_facts['os_family'] == 'Debian'
   tags:
     - package_manager
     - autoremove
@@ -67,7 +67,7 @@
     msg: "Autoremove is only supported on Debian family systems"
   when:
     - package_manager_autoremove_enabled | bool
-    - ansible_os_family != 'Debian'
+    - ansible_facts['os_family'] != 'Debian'
   tags:
     - package_manager
     - autoremove

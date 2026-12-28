@@ -5,11 +5,11 @@
   ansible.builtin.package:
     name: epel-release
     state: present
-  when: ansible_distribution_major_version | int <= 8
+  when: ansible_facts['distribution_major_version'] | int <= 8
 
 - name: Enable Remi repository
   ansible.builtin.dnf:
-    name: "https://rpms.remirepo.net/enterprise/remi-release-{{ ansible_distribution_major_version }}.rpm"
+    name: "https://rpms.remirepo.net/enterprise/remi-release-{{ ansible_facts['distribution_major_version'] }}.rpm"
     state: present
     disable_gpg_check: true
   when: php_enable_ppa | bool
@@ -19,5 +19,5 @@
     cmd: "dnf module reset php -y && dnf module enable php:remi-{{ php_version }} -y"
   changed_when: false
   when:
-    - ansible_distribution_major_version | int >= 8
+    - ansible_facts['distribution_major_version'] | int >= 8
     - php_enable_ppa | bool

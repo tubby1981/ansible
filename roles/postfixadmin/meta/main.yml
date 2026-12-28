@@ -1,0 +1,18 @@
+galaxy_info:
+  author: tubby1981
+  description: Ansible role for installing and configuring PostfixAdmin (upstream tarball)
+  company: handigerecepten.nl
+  license: MIT
+  min_ansible_version: "2.10"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+  galaxy_tags:
+    - postfixadmin
+    - mail
+    - email
+    - postfix
+    - php
+dependencies: []

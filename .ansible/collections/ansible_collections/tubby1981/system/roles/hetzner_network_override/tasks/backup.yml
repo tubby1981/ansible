@@ -2,7 +2,7 @@
 
 - name: Create backup directory
   ansible.builtin.file:
-    path: "/root/network_config_backup_{{ ansible_date_time.epoch }}"
+    path: "/root/network_config_backup_{{ ansible_facts['date_time'].epoch }}"
     state: directory
     mode: '0700'
   register: hetzner_network_override_backup_dir

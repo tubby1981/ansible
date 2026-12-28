@@ -1,1880 +1,1964 @@
 {
  "files": [
   {
-   "name": ".",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/tasks",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/tasks/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "08eac5f8134f06dd5e506eeba42c8306460209d5570ae6cbefd71627ee814710",
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/tasks/install.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "7545ddf9711b1a9098de6d262f11fb15fcd44112226fd23463c48a3e3e6ed60b",
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/tasks/configure.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "c4728ce9a70053286fba37d3cd49b94fdacd108201c010ba13635ce006d28363",
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/tests",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/defaults",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/defaults/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "382f4714a0121ef1aaf4b41c5f8e213c544eb97e7259f9f80ab9742a25bb3e36",
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/files",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/templates",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/templates/foomuuri.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "a611f6187dcd66f0b28491f28de51fc3afad749e7837feb3990e60f6a5e9a006",
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/handlers",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/handlers/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "2608afc3e9071d2ce0df21dc362140a0a0cfad91340dc96abf038764d93d6e39",
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/vars",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/vars/Archlinux.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "2db2ac0a22fde8f887c31854a2aa0a84a56e50c4703064035415395f2d69bce6",
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/vars/Debian.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "c41f0028ceb878759bc6b86eaf2af428811d5022fcbe63d359b9ad48cd68e9d9",
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/meta",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/meta/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e472b4699b15dcc9e4897acf762c5987806f792e36bd4c3f0b3abec716d83f74",
-   "format": 1
-  },
-  {
-   "name": "roles/foomuuri/README.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "a802a745a4133b30b2c80ba9eeab772af563f716e4285f61862ad1a139088764",
-   "format": 1
-  },
-  {
-   "name": "roles/apache",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/apache/defaults",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/apache/defaults/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "04e294fe9cb33773284afd143dc6131131e1bcef7dd064d73fd6b188e29ebb12",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/tasks",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/apache/tasks/.main.yml.swp",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "0dab0e24bd189cc6ae1d5f1bf2471ed11a9bc852146a2b21c0fa82599aa56596",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/tasks/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "3345ed46fe60129c202d90e674f7adb9df1343a98debae583c5a7a5096b362e6",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/templates",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/apache/templates/ports.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "bc0e4ad2e07fc022f398c45ccf22286a0bc768f7a69e52600348a179d6a65eed",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/templates/security.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "9f2c6d36aa6bdb27c70072a84e62cfaddaaf006fd2959c37f0608466667e3b36",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/templates/apache2.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "482a79f773f55b83129a084af2e0d83b1292c8acae9974025706338bea8ce909",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/templates/other-vhosts-access-log.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "5e1bd0711cc2608e9f1059ee07ebb7b51c187d002b3bf4c98adcd7808c755136",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/templates/cgid.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "04345cf870fe27b8b074e45ebb293c2c228f0e89a95dd42ff02ab19d12b60612",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/templates/ssl.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "72e2cc9b0b9da9ff200395df24dfaf6b7ac51ab76c6289a9d664a7f8d41f3fbd",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/templates/vhost.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "bbb0d6be5d9d1243085f85228205e0e804726740221743c05e962e8f142e46db",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/templates/vhost-ssl.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "fe9f4f8f3bb07730c50983cba22632c712324d6ef3c76067186f3fc4d7c5cf9d",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/handlers",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/apache/handlers/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "8f7edcfaaafcfd530a3f4b420cb0314c9c26970a93e0b012bb6ddde1ab8cf7fa",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/meta",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/apache/meta/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "77c2a63af440ef5292743fd4e2db6a5443b2186b4d07e95ab474070920493acd",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/vars",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/apache/vars/Debian.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "43e3ab3f16b6fa68f63dbb80f4ca679a56fe53febc3011e8352c0ccfcd5d2282",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/vars/RedHat.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "9a748ea53635d1b404d73cab7160b3251f67f6debaaff2d9eb50520ce2fecf60",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/files",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/apache/files/envvars",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "c5f10f40826a41b22cbb82929b1af115d1086f74536506f963217e8654eb35f4",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/DIRECTORY_STRUCTURE.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e28ac557b7421e05d0d76087fd55764d1209c7ba2037722cfb1b106029a7c3c9",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/QUICK_REFERENCE.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "4ee2729054c9aaabcd7957b3dd2dfa6916d45191d6aef5cef639b59823d8ee9f",
-   "format": 1
-  },
-  {
-   "name": "roles/apache/README.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "92b0400698d34cc850dd121ccca72fac99e39df050c1946a5388a4c47d4a8946",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/handlers",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/handlers/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "eaf03494efafb3c4c6fe891a1c47a230153ea33d868193da59887c67d5ca70ca",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/tasks",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/tasks/variables.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "32875197bfbee07731b89582d858ac034cc3102d834d1f745cc924463abfb1c0",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/tasks/configure.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "6c445f78a4db6dc68b5c3d17100caea6cc7cc834b4b730a0cc48c77b73bb242b",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/tasks/setup-Debian.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "ed43aba9fe29d1a5679a3898f806c79df386a381465e4fda5320ddbcc5f49061",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/tasks/setup-RedHat.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "6f79fb1f67023177a8097a18080d930fedee8f4f4a199e0c046d815a3338d03e",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/tasks/replication.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "2bfe45ca4d2ba89ceac4f812f36f1548b397fc092066dc1b1ce5994cd988de23",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/tasks/backup-databases.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "9e7c5e7b5dfd8e1da6f8c78515d171c97f5241cc83cf809caa766733fbe95378",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/tasks/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e2ac1267e83fc01f7a35e4c35631373e7e5ae9068297b982c41c0e70e8811864",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/tasks/databases.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "6bef02aa2cf08523d16b892afd73a0c697a455f14edb3f4c4375c05f3c3302a9",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/tasks/users.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "9929feac038f06f4cde26b88c544091d205cef8b6f865606615a9f1a88983c30",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/tasks/.secure-installation.yml.swp",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "0aaf9f30d4814cd4f2adfcfdb835184cbfdf6eb9da5bf7faa6ab11392ae7598a",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/tasks/secure-installation.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "1fa1d63e90e043c56e0940d1865beb10700200ac3e829bfe123ab940dfc2e90d",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/templates",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/templates/backup_database.sh.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "2a760450c0ec5e39babd1f00c22382c561433bc684beb05e0f5b7e0ecda723d9",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/templates/my.cnf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "0e6086cf616a4cf6c2f552bd80b58d0c0cbc576f5a5d5c3b50346c8892ff3d88",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/templates/root-my.cnf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e67717c8272282547f0c6b7ebb201c6231648323ec61471454a8dcb63a584560",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/templates/user-my.cnf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "8fd0308e75c96ce32743c29b1249ce2b2d77a52da4dea01e99fffdb54cd75ace",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/vars",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/vars/RedHat.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "cb7e740396d803dec2ef403510a59e25f5efe0ee4bc32783a2aff88d85e3d136",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/vars/Debian.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "6d82fc619cd787241648e3d520554ae0cc38beca0c393efca1023056a16311e2",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/defaults",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/defaults/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e1cdc9df995939b7875f1f6e4bb3621a81ce6090e6b2211a727ae28e1243eebb",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/QUICKSTART.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "b2c5ba5a93521292a0578cb3f04c1acec2b3a416e6c41fef040fdb5626ac3edb",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/README.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "a617b59c736f6508245524886f520490f0cdc0f9c698b7c3fb29c2df8ffaa774",
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/meta",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mariadb/meta/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "bd9751686cd9ffaae6e75b365504831722556a98055bf8561730ea3f49ad746c",
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin/defaults",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin/defaults/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "4d14a7d9eb875614cccd584ea01381e037d59f466942c3ea8bc35e9ba1ae99bf",
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin/tasks",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin/tasks/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "51c09ec3debb554fdb0660ee9c7e3cb249618ddabfec486ed86001acd9b9d43b",
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin/handlers",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin/handlers/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "9421f73123acdb27b0ceeeede4f62861436cbbb15141e4412b888a079d2199cd",
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin/templates",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin/templates/config.inc.php.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "820af50c3b16fece59f30507932d9268ec11111cd278107b1101e1b83d4030fb",
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin/templates/phpmyadmin.ini.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "d94ea131333eeeab6751009bd2b852d73f18c929fa9a391e589d5888db58a417",
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin/templates/phpmyadmin.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "0bbaccde67c18666a0683c68e0772b740108ed5769b111fcfc81b5f05de778d0",
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin/templates/phpmyadmin_nginx.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "051c27faeaef448f36da4545525f73e85fa62c6e78f3e49470e1d554d7bdea59",
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin/meta",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin/meta/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "4483f6009ef92daf239d8bfe30b6490d8223c2bb3d84bb82a9eb6b231c5df8e3",
-   "format": 1
-  },
-  {
-   "name": "roles/phpmyadmin/README.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "b0c46d5515564834338b6aa6360c554dce7fc38f6703111e193a3707b92b04e2",
-   "format": 1
-  },
-  {
-   "name": "roles/php",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/php/defaults",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/php/defaults/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "4398c386f0a082061ba34f22dd815a0e9e50b3abb7da09fbe8f66919fe646911",
-   "format": 1
-  },
-  {
-   "name": "roles/php/tasks",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/php/tasks/apache.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "4b47629ca262232df0214653ee8a2995ea6ef6c7f523afc5b97afaaaa1e0490d",
-   "format": 1
-  },
-  {
-   "name": "roles/php/tasks/setup-Debian.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "54cc2f22196f63956beb68971ea41cc1ec7ce6a7bcbfaf613ada14b116a56352",
-   "format": 1
-  },
-  {
-   "name": "roles/php/tasks/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "8b329f7aefe52ea1c6a9017780f2309fb5e17754e7adffee451441f1dca95986",
-   "format": 1
-  },
-  {
-   "name": "roles/php/tasks/setup-RedHat.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "133a5508f9b0d0a1ccb1ba8078712d61168d8e8be84020ee1b226a2d8678f178",
-   "format": 1
-  },
-  {
-   "name": "roles/php/handlers",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/php/handlers/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "f3bbed41ba0963a3826e417b7d82dc42cde0b9889bd3828e2b68d730ea0ab89b",
-   "format": 1
-  },
-  {
-   "name": "roles/php/vars",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/php/vars/RedHat.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "d2cb22cf42d1a3d5e6b14799a029fe9a08176a2520a56010516cc794ea357f76",
-   "format": 1
-  },
-  {
-   "name": "roles/php/vars/Debian.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "b4bd7d83b8d247e5cd6d1d478ba7c18e40eaaf81ab1a42ba069f8745695fe6c4",
-   "format": 1
-  },
-  {
-   "name": "roles/php/templates",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/php/templates/php.ini.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "3b2fc5fdcbf74251b783142858157664f0ec09f7820835fc345fdf3cc459b18d",
-   "format": 1
-  },
-  {
-   "name": "roles/php/templates/www.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "c37b3c85d4ed7973bd4fc324a34c252e535424222f7bbbfc842f735949896cec",
-   "format": 1
-  },
-  {
-   "name": "roles/php/templates/opcache.ini.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "2d05a2dd3402dec32a415d86a8212af087dc6f7b9f59fc57a26778e6b1084ed6",
-   "format": 1
-  },
-  {
-   "name": "roles/php/templates/php-fpm.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e109725373e34312f85571cd0c9c80c988837efb0a85dcfcca4740437d14dae3",
-   "format": 1
-  },
-  {
-   "name": "roles/php/meta",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/php/meta/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "322de0a5c1eb4256ad059eaef7756f6ca588230360805216431ab0b934d013cc",
-   "format": 1
-  },
-  {
-   "name": "roles/php/README.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "823d961041db60eb6d5c9addc4f06c947ef41524f26155e92780b922ca8e3115",
-   "format": 1
-  },
-  {
-   "name": "roles/package_manager",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/package_manager/defaults",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/package_manager/defaults/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "a7261a4a87a7f009e8114c20fbcbf55970918ff8cac5c6369c1a0ac239204f6a",
-   "format": 1
-  },
-  {
-   "name": "roles/package_manager/tasks",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/package_manager/tasks/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e42e10a0b0031f892b587d7d1c7ac5764c3d3fd6aa0f4adc02622d228658fbad",
-   "format": 1
-  },
-  {
-   "name": "roles/package_manager/handlers",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/package_manager/handlers/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "c6a81cde401e275c8ed26ae79502e46a705a85aa17fbbc2e73dd053503057fb1",
-   "format": 1
-  },
-  {
-   "name": "roles/package_manager/vars",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/package_manager/vars/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "542dde1535619f8622d293a3f0e13ba8c09d151d5f1f34f7d0f92f8424594a5a",
-   "format": 1
-  },
-  {
-   "name": "roles/package_manager/meta",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/package_manager/meta/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "daa9fce97becb67ff168431f273bdeeccdcf33a5a4a66e2deff03567e2e27a8b",
-   "format": 1
-  },
-  {
-   "name": "roles/package_manager/README.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "66205f2c7e2e0b799c2bd3a35560e4263420e5cc915e8f757b566dd948cf245a",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/meta",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/meta/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "b5f0403bd12d18d04e8b6c6f488ece200ccb2d0fecae8fc2a432887b0f627571",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/defaults",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/defaults/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "11523f4fbdba26deb3aac047a2e73f1f5047abab55a2c02526e12f5ef3950f85",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/vars",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/vars/Debian-12.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "30704b3ef4b66f5a2d7151bd5c8ce534973982d4d0a82556693487fd89489d25",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/vars/Debian-13.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "6f23eb8d2f32933d7633d387e01d3a7829278648e0be7ee65ac6c358ff878cd1",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/vars/Debian.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "0ffcc4211288aa0d69fce2baa9e9cef668bcdc87c9a11f7e99878093e3f059d2",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/vars/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e81f6825fe657a7acdec53d9663bedb8845443051ccd9ea3875128bdd077d2a3",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/vars/default.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "1a1e9d52fb4b8cb7890e2fbfadb471746f34247e27034c33f24fbefd0b5ea958",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/tasks",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/tasks/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "698d6ba6fd7c53ba2c2792b38fbc4693dc26433ffcf24364127495f0e8dbe771",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/tasks/configure-postfix.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "a73c3740a357dce3b96258cd183a8f49fb213ec75f153bbc9dfa0d40f66da441",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/tasks/configure-clamav.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "16a4aa634ee21e1f2a3fad71c57ff6b5abbb703faa35c0665620459d0cc0518e",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/tasks/configure-dovecot.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "f30229b8e9847e0b456fc37612714f82f12c27ad71322f1c43b8c9446c418ac3",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/tasks/configure-opendkim.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "dafd9465bac887c0a9713579e36014db37ab5bab65cca71664b66e9142d85767",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/tasks/configure-postfixadmin.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "25aa0aa5a8d084a05d92ecd7f0d167d4851b3d541661e1b81d34e2506095e5b1",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/tasks/configure-postfixadmin-database.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "f34a19194577673625fc3516af0c582fc4dab8c70f1680d310acee8a674f8917",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/tasks/configure-spamassassin.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "60b38a0595108772fd02f637692de0c2dfa67be0895b88ccf1f26da24aaaaf86",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates",
-   "ftype": "dir",
-   "chksum_type": null,
    "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/dovecot",
-   "ftype": "dir",
    "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/dovecot/10-auth.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "3704e447b71296d3e1ad69e7c5ae2e0f0ed9a924d5a6e1d7cbdd7d41c54645cd",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/dovecot/10-master.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "87c5032e594ed5fc9205b985df0dc4918af94bd66a9777ca45ae5d68415a0893",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/dovecot/20-lmtp.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "8ee3f8b164104ce4ee0ee15d108b4a3a36399f742f711432fd0e2e07968da92c",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/dovecot/10-ssl.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "d8fc9894d87092e11bc0dcf25ba5fb358bd9f8ff21acd85465128842a7e70100",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/dovecot/dovecot-sql.conf.ext.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "37d0a92cb6b5e5386812215b6baa0858523b225e9623a8679d4cb9e7bbcf639a",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/dovecot/10-mail.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e7e98cfc7a2182ce0e306cc90c4bbb1248e113eca5ef083613f02db691c8379c",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/dovecot/auth-sql.conf.ext.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "5c293493688f09406b32c66e30f50582c066e92a7c06ceb9efd5ffa6b97aebd6",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/dovecot/dovecot.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "baacfff7acf9f2ff7840025336423338624e0f9d5b7c71c6df35d42ed9da1999",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/postfix",
+   "format": 1,
    "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/postfix/mysql-virtual-alias-maps.cf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "581c018803bfe2be780c0cf89e0111f15f5b4ac31f28f3625b78824c39300980",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/postfix/mysql-virtual-mailbox-domains.cf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "7bf576b1a7e958b4e0a3de88755d9d09dc6e5729dd00e46bae3f4696592e44f8",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/postfix/mysql-virtual-alias-domain-maps.cf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "8218d7b94779c4b6d118839316a677169ef2b3e538a2982d33d110aa683994e0",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/postfix/mysql-virtual-mailbox-maps.cf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "0bd3dff5113a668121704ea2332255f2692a72bf6c0aab40b63a378fa77d2c52",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/postfix/main.cf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "0090d1545a54ffb7709a6db44d4e240d45b826f86394e8ddf3d1dfdb9b83133c",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/postfix/master.cf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "d159dfbec1cfe38d29cd319a3d3915de387dd4e90eb7d080ff998e2455b5d09b",
-   "format": 1
+   "name": "."
   },
   {
-   "name": "roles/mailserver/templates/opendkim",
-   "ftype": "dir",
-   "chksum_type": null,
    "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/opendkim/opendkim.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "a848ab67ac662615aaba79f96f23cb4ac31349b4fd58ac2bb9d94fe006cda5f9",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/clamav",
-   "ftype": "dir",
    "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/clamav/freshclam.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "13f1f810b39d99309f611ac34a2a413d4a712ee7afb1fc53e1e1cb96f9ce738c",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/clamav/clamd.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e4b0b255e650d257ece3e0a8a3ea4c2af9373b72db890ccd0255c48939e2b819",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/clamav/clamav-milter.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "647eb9e471ed03db12d5c063097a35c4ac69f6db1d184ae0a834d4414fd324c6",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/spamassassin",
+   "format": 1,
    "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
+   "name": ".ansible"
   },
   {
-   "name": "roles/mailserver/templates/spamassassin/local.cf.j2",
-   "ftype": "file",
+   "chksum_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "chksum_type": "sha256",
-   "chksum_sha256": "4ba7a12a61dab212243e9427fab9199b014bebe643c0e7213fbe9161cf9354a1",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/postfixadmin",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/templates/postfixadmin/config.local.php.j2",
+   "format": 1,
    "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "0c3e113bbf9e0eecce88667f37024b277b53e30d31fc5903538058ed01a6c3ec",
-   "format": 1
+   "name": ".ansible/.lock"
   },
   {
-   "name": "roles/mailserver/handlers",
-   "ftype": "dir",
-   "chksum_type": null,
    "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/handlers/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "98c8de6fde98b2606cf5ae8927b01746ddeaa66e085274df0aff82adfc1bd246",
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/files",
-   "ftype": "dir",
    "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/mailserver/README.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "952730669f3553f51a422cd7b49963ead37a9459f392610f4e1dcd089ef2ef33",
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override",
+   "format": 1,
    "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
+   "name": ".ansible/collections"
   },
   {
-   "name": "roles/hetzner_network_override/defaults",
-   "ftype": "dir",
-   "chksum_type": null,
    "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/defaults/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "4ed83ae3ab6a707d9607baa89c59b00cb107faa176461acd882e38b310dfb7d0",
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/tasks",
-   "ftype": "dir",
    "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/tasks/cloud_init.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "af86919faa38aee7495c44e3027ed5ff73fb7ecf747587ccc7de3109d80c750c",
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/tasks/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "7cdc253c4bd5ebfa5c1164c627cea2b0ae40c0e264c5d7337beb1eef824f3b63",
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/tasks/network.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "54e5a2997e71275d69727f714e6720d19c901bea6c629f9f0189633328754ca6",
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/tasks/backup.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "80a00c87d7b2d5f5fd718cd223efdeaf58802b4c50736bcbc4ea0183244e571f",
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/tasks/detect.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "7192d0311b624559a80b03e9f2df95dc02e8e1640bfd5626f8c315c84e525bf4",
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/tasks/dns.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "6d96c79d05e675b8ad83d3b6719e57889eff7eeacf836aa7fa0b0d891ee9a3fd",
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/tasks/validate.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "080c008fb4e2362ace24bc9693a331df25a0820a0b18fd58fe594d5b94f0ccef",
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/templates",
+   "format": 1,
    "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/templates/dnsmasq.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e5abba5ba835613f30e4411da0344077895b78f62240c80afe8ddf950fc0a9cf",
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/templates/interfaces.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "42e804db15ea97c4a5afd725529b896dc2165d21cac910bd8ffce79e73f9634d",
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/templates/recursor.conf.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "d3292b5b3d4a6c8d635dff6699909a5d760480e9fb1c237fb86bf391225f1fef",
-   "format": 1
+   "name": ".ansible/collections/ansible_collections"
   },
   {
-   "name": "roles/hetzner_network_override/meta",
-   "ftype": "dir",
-   "chksum_type": null,
    "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/meta/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "ab820c967492703233af76da8e9c9d11ebb6242abc1c643de634f73bbbc27382",
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/handlers",
-   "ftype": "dir",
    "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/handlers/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "ba32f9d38fcb0f21ea5b385547578a1ce00edcb247fffa727ae5540dcfc5023f",
-   "format": 1
-  },
-  {
-   "name": "roles/hetzner_network_override/README.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "a511be92cb90a73b041021936dbc1cdb9e15da5327a6ef095055dfb294696330",
-   "format": 1
-  },
-  {
-   "name": "roles/roundcube",
+   "format": 1,
    "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
+   "name": ".ansible/collections/ansible_collections/tubby1981"
   },
   {
-   "name": "roles/roundcube/defaults",
-   "ftype": "dir",
-   "chksum_type": null,
    "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/roundcube/defaults/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "1212b67727ba1f46d6bac868f74c6e342c59b4631b870eb28ba0e7f806bac259",
-   "format": 1
-  },
-  {
-   "name": "roles/roundcube/tasks",
-   "ftype": "dir",
    "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/roundcube/tasks/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "57d5515d3dbb4bc98c1d00847a884adf9f48bec7304fd5ffcc7a489258a1efab",
-   "format": 1
-  },
-  {
-   "name": "roles/roundcube/vars",
+   "format": 1,
    "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/roundcube/vars/Debian.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "b77f94304c2787a1ac1d4bdf8aeb3fb043939074a88a649a1600eb3105f8589e",
-   "format": 1
-  },
-  {
-   "name": "roles/roundcube/vars/RedHat.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "bf2e0696621322505aa24bdd5ff663f20788c444c99b4a5acd558654c3d928ee",
-   "format": 1
+   "name": ".ansible/modules"
   },
   {
-   "name": "roles/roundcube/meta",
-   "ftype": "dir",
-   "chksum_type": null,
    "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/roundcube/meta/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "359fe5054349038090a100cca2a5e33da65c87f52dc3d773d4989f09e12fa056",
-   "format": 1
-  },
-  {
-   "name": "roles/roundcube/handlers",
-   "ftype": "dir",
    "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/roundcube/handlers/main.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "c6a9ba6b85cfdc7f757ed2ac27eef30edb65fdcedd85127388da43de47b5f267",
-   "format": 1
-  },
-  {
-   "name": "roles/roundcube/templates",
+   "format": 1,
    "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "roles/roundcube/templates/config.inc.php.j2",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "1d31292055571d6053b8b83c6d6f0b03c7fe3837d4e8d2d21a98effc526e4352",
-   "format": 1
+   "name": ".ansible/roles"
   },
   {
-   "name": "roles/roundcube/README.md",
-   "ftype": "file",
+   "chksum_sha256": "ea4adb4507562a6a336f998e4c3cd1bad449ef1ef2178844e4076299f43aabc6",
    "chksum_type": "sha256",
-   "chksum_sha256": "02b31610c0bc1f87a4fc245c0e071b9d1cc671443587bf6b9d1ef6d84929bc35",
-   "format": 1
-  },
-  {
-   "name": "foomuuri.yml",
+   "format": 1,
    "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "3362c200e5fba2b781c2c67a290f7da7fa4e15dcf4debd3a79129b4235703199",
-   "format": 1
+   "name": ".yamllint"
   },
   {
-   "name": "LICENSE",
-   "ftype": "file",
-   "chksum_type": "sha256",
    "chksum_sha256": "cd664743232c37153ff400e12552217f542f288fd63ed2e303560dec2220bf89",
-   "format": 1
-  },
-  {
-   "name": "docs",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "docs/FOOMUURI.md",
-   "ftype": "file",
    "chksum_type": "sha256",
-   "chksum_sha256": "a802a745a4133b30b2c80ba9eeab772af563f716e4285f61862ad1a139088764",
-   "format": 1
-  },
-  {
-   "name": "docs/APACHE.md",
+   "format": 1,
    "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "11092bbed8a4754669200345ce1c698bf195daa2af7330843fcef709b2584a6c",
-   "format": 1
+   "name": "LICENSE"
   },
   {
-   "name": "docs/MARIADB.md",
+   "chksum_sha256": "fb93d906779e553e5ed4cb463a539e696c63c1855eb160677eca7b2593ae078b",
+   "chksum_type": "sha256",
+   "format": 1,
    "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "a617b59c736f6508245524886f520490f0cdc0f9c698b7c3fb29c2df8ffaa774",
-   "format": 1
+   "name": "MIGRATION.md"
   },
   {
-   "name": "docs/PHP.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "823d961041db60eb6d5c9addc4f06c947ef41524f26155e92780b922ca8e3115",
-   "format": 1
-  },
-  {
-   "name": "docs/PHPMYADMIN.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "b0c46d5515564834338b6aa6360c554dce7fc38f6703111e193a3707b92b04e2",
-   "format": 1
-  },
-  {
-   "name": "docs/MAILSERVER.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "952730669f3553f51a422cd7b49963ead37a9459f392610f4e1dcd089ef2ef33",
-   "format": 1
-  },
-  {
-   "name": "docs/HETZNER_NETWORK_OVERRIDE.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "a511be92cb90a73b041021936dbc1cdb9e15da5327a6ef095055dfb294696330",
-   "format": 1
-  },
-  {
-   "name": "docs/ROUNDCUBE.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "02b31610c0bc1f87a4fc245c0e071b9d1cc671443587bf6b9d1ef6d84929bc35",
-   "format": 1
-  },
-  {
-   "name": "docs/index.html",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "0db2fdf212a23c41fac1b696585f6b478da73ae1a5a4f70cdf81eaaf10bf5050",
-   "format": 1
-  },
-  {
-   "name": "playbooks",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "playbooks/foomuuri",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "playbooks/foomuuri/advanced-features.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e24c456e047d023ce20ca3ad73c661f7efaa5a1a5ef5d69de63afcdb5b7543ed",
-   "format": 1
-  },
-  {
-   "name": "playbooks/foomuuri/group_vars",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "playbooks/foomuuri/group_vars/webservers.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "4540c2529493503f9361e32e94b9735db82d5568c056c61211af2be3a9390969",
-   "format": 1
-  },
-  {
-   "name": "playbooks/foomuuri/host_vars",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "playbooks/foomuuri/host_vars/webserver.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "3ab6176b663ae60554fe8009e389376b2840d42e64f635c9097a3da9ab8f6578",
-   "format": 1
-  },
-  {
-   "name": "playbooks/foomuuri/monitoring-systems.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "4ab354b1daa2e4945d1e18f4d68ff0d3544d3ab81089b824860115569cda559c",
-   "format": 1
-  },
-  {
-   "name": "playbooks/apache",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "playbooks/apache/your_host.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "033e31e49cf96298d6490b4b26478bd5785dd76638b401c059de86eb75d6e38a",
-   "format": 1
-  },
-  {
-   "name": "playbooks/mariadb",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "playbooks/mariadb/hosts.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "cc56e7fb58ea309ea0ce9d55eac3f5e0ad03eb3dc2600c1ef4b6426e351bbfa6",
-   "format": 1
-  },
-  {
-   "name": "playbooks/mariadb/db-prod-01.example.com.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "334b43f9f4183a90d0a02b444a0078bb9a0d198d8727095b8e23f21a4c56834d",
-   "format": 1
-  },
-  {
-   "name": "playbooks/mariadb/playbook.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "fec921c2fc999b6a43333dc7c883b701b544a0111294bdfdb735786da9711a13",
-   "format": 1
-  },
-  {
-   "name": "playbooks/phpmyadmin",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "playbooks/webserver01.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "132d7899ff7b5d1aaa42f606ecd6d20215dac6cb2cebe4cde3baf3ed687812ae",
-   "format": 1
-  },
-  {
-   "name": "playbooks/php",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "playbooks/php/webserver-setup.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e89ebeda6c7185dcf99ec7a84a68f0866a0a9cb5ef2107d444bd7648d8d85fc3",
-   "format": 1
-  },
-  {
-   "name": "playbooks/package_manager",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "playbooks/package_manager/example_playbook.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "d05aa7d218d9c9d626d4334e16fd53ddc298214a3e66500e8fe55724ba587d27",
-   "format": 1
-  },
-  {
-   "name": "playbooks/mailserver",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "playbooks/mailserver/playbook.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "6474033b7c64f825cc8edde6937f8226bfcc419ab3c27f53faacd0e0481e3b6c",
-   "format": 1
-  },
-  {
-   "name": "meta",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "meta/runtime.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "dcb99e9d0010109bb4571c2b11a4e13965efd5374d4f629d3b106a72c47c5181",
-   "format": 1
-  },
-  {
-   "name": ".ansible",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": ".ansible/roles",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": ".ansible/collections",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": ".ansible/collections/ansible_collections",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": ".ansible/collections/ansible_collections/tubby1981",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": ".ansible/modules",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": ".ansible/.lock",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-   "format": 1
-  },
-  {
-   "name": "vault",
-   "ftype": "dir",
-   "chksum_type": null,
-   "chksum_sha256": null,
-   "format": 1
-  },
-  {
-   "name": "vault/keep",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-   "format": 1
-  },
-  {
-   "name": "vault/databases.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "c2880c83f3c6fb158bee7f76ae9a0c868e3da0c2c1daeb1eef26f61e8bd8102c",
-   "format": 1
-  },
-  {
-   "name": "vault/hetzner.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "8ddc0f55677866122c68f3ff919e3c9279d75e86fe870403cc6a9f69f61a9c31",
-   "format": 1
-  },
-  {
-   "name": "vault/mail.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "c903ffb86e7af60464671f87314506ab967b813cceec097f2b49f177476e8325",
-   "format": 1
-  },
-  {
-   "name": "phpmyadmin.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "39045b3370917d34ed3ab9b062da243f39cd4fb115b2d45bb57f1e1ab0b8b0ee",
-   "format": 1
-  },
-  {
-   "name": "mariadb.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "b1c893f231cad9c089616bce55608b43f914305a90ca5119232b2db6dfe54b07",
-   "format": 1
-  },
-  {
-   "name": "php.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "5c417361134e771b274c9471055c3bbdd817f902edd72aac430f6951f3a6e6cc",
-   "format": 1
-  },
-  {
-   "name": "apache.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "35f89e130e4207723f2279befc84dc930ba60b628e76a51cacfb185736696bf8",
-   "format": 1
-  },
-  {
-   "name": "packages.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "7de234ef09d5e856967a54f0d48905dbb45d20e4d38deec727360d474346bce2",
-   "format": 1
-  },
-  {
-   "name": "mailserver.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "09a7bc8da02ad846398c12c2defd3518b61bf03294c17f011d978fb83d1441d8",
-   "format": 1
-  },
-  {
-   "name": "hetzner_network_override.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "d6766130f33daad50bf4878d9a2ad58c85dc6108d0f85ce880e00ca7d1c56cae",
-   "format": 1
-  },
-  {
-   "name": "roundcube.yml",
-   "ftype": "file",
-   "chksum_type": "sha256",
-   "chksum_sha256": "17ff309bc5f47945923856174638a2808096b2901c8a465eca676f0062ed2fdb",
-   "format": 1
-  },
-  {
-   "name": "README.md",
-   "ftype": "file",
-   "chksum_type": "sha256",
    "chksum_sha256": "cc438f35b1ceb0fe750e2f9d3b7b1fd0840c83d0224d8b37de98a4c221d1ce5c",
-   "format": 1
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "README.md"
+  },
+  {
+   "chksum_sha256": "35f89e130e4207723f2279befc84dc930ba60b628e76a51cacfb185736696bf8",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "apache.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "docs"
+  },
+  {
+   "chksum_sha256": "11092bbed8a4754669200345ce1c698bf195daa2af7330843fcef709b2584a6c",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "docs/APACHE.md"
+  },
+  {
+   "chksum_sha256": "a802a745a4133b30b2c80ba9eeab772af563f716e4285f61862ad1a139088764",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "docs/FOOMUURI.md"
+  },
+  {
+   "chksum_sha256": "a511be92cb90a73b041021936dbc1cdb9e15da5327a6ef095055dfb294696330",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "docs/HETZNER_NETWORK_OVERRIDE.md"
+  },
+  {
+   "chksum_sha256": "952730669f3553f51a422cd7b49963ead37a9459f392610f4e1dcd089ef2ef33",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "docs/MAILSERVER.md"
+  },
+  {
+   "chksum_sha256": "a617b59c736f6508245524886f520490f0cdc0f9c698b7c3fb29c2df8ffaa774",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "docs/MARIADB.md"
+  },
+  {
+   "chksum_sha256": "823d961041db60eb6d5c9addc4f06c947ef41524f26155e92780b922ca8e3115",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "docs/PHP.md"
+  },
+  {
+   "chksum_sha256": "b0c46d5515564834338b6aa6360c554dce7fc38f6703111e193a3707b92b04e2",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "docs/PHPMYADMIN.md"
+  },
+  {
+   "chksum_sha256": "02b31610c0bc1f87a4fc245c0e071b9d1cc671443587bf6b9d1ef6d84929bc35",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "docs/ROUNDCUBE.md"
+  },
+  {
+   "chksum_sha256": "0db2fdf212a23c41fac1b696585f6b478da73ae1a5a4f70cdf81eaaf10bf5050",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "docs/index.html"
+  },
+  {
+   "chksum_sha256": "3362c200e5fba2b781c2c67a290f7da7fa4e15dcf4debd3a79129b4235703199",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "foomuuri.yml"
+  },
+  {
+   "chksum_sha256": "d6766130f33daad50bf4878d9a2ad58c85dc6108d0f85ce880e00ca7d1c56cae",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "hetzner_network_override.yml"
+  },
+  {
+   "chksum_sha256": "09a7bc8da02ad846398c12c2defd3518b61bf03294c17f011d978fb83d1441d8",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "mailserver.yml"
+  },
+  {
+   "chksum_sha256": "b1c893f231cad9c089616bce55608b43f914305a90ca5119232b2db6dfe54b07",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "mariadb.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "meta"
+  },
+  {
+   "chksum_sha256": "dcb99e9d0010109bb4571c2b11a4e13965efd5374d4f629d3b106a72c47c5181",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "meta/runtime.yml"
+  },
+  {
+   "chksum_sha256": "7de234ef09d5e856967a54f0d48905dbb45d20e4d38deec727360d474346bce2",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "packages.yml"
+  },
+  {
+   "chksum_sha256": "5c417361134e771b274c9471055c3bbdd817f902edd72aac430f6951f3a6e6cc",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "php.yml"
+  },
+  {
+   "chksum_sha256": "39045b3370917d34ed3ab9b062da243f39cd4fb115b2d45bb57f1e1ab0b8b0ee",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "phpmyadmin.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "playbooks"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "playbooks/apache"
+  },
+  {
+   "chksum_sha256": "033e31e49cf96298d6490b4b26478bd5785dd76638b401c059de86eb75d6e38a",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "playbooks/apache/your_host.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "playbooks/foomuuri"
+  },
+  {
+   "chksum_sha256": "e24c456e047d023ce20ca3ad73c661f7efaa5a1a5ef5d69de63afcdb5b7543ed",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "playbooks/foomuuri/advanced-features.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "playbooks/foomuuri/group_vars"
+  },
+  {
+   "chksum_sha256": "4540c2529493503f9361e32e94b9735db82d5568c056c61211af2be3a9390969",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "playbooks/foomuuri/group_vars/webservers.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "playbooks/foomuuri/host_vars"
+  },
+  {
+   "chksum_sha256": "3ab6176b663ae60554fe8009e389376b2840d42e64f635c9097a3da9ab8f6578",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "playbooks/foomuuri/host_vars/webserver.yml"
+  },
+  {
+   "chksum_sha256": "4ab354b1daa2e4945d1e18f4d68ff0d3544d3ab81089b824860115569cda559c",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "playbooks/foomuuri/monitoring-systems.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "playbooks/mailserver"
+  },
+  {
+   "chksum_sha256": "6474033b7c64f825cc8edde6937f8226bfcc419ab3c27f53faacd0e0481e3b6c",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "playbooks/mailserver/playbook.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "playbooks/mariadb"
+  },
+  {
+   "chksum_sha256": "334b43f9f4183a90d0a02b444a0078bb9a0d198d8727095b8e23f21a4c56834d",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "playbooks/mariadb/db-prod-01.example.com.yml"
+  },
+  {
+   "chksum_sha256": "cc56e7fb58ea309ea0ce9d55eac3f5e0ad03eb3dc2600c1ef4b6426e351bbfa6",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "playbooks/mariadb/hosts.yml"
+  },
+  {
+   "chksum_sha256": "fec921c2fc999b6a43333dc7c883b701b544a0111294bdfdb735786da9711a13",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "playbooks/mariadb/playbook.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "playbooks/package_manager"
+  },
+  {
+   "chksum_sha256": "d05aa7d218d9c9d626d4334e16fd53ddc298214a3e66500e8fe55724ba587d27",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "playbooks/package_manager/example_playbook.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "playbooks/php"
+  },
+  {
+   "chksum_sha256": "e89ebeda6c7185dcf99ec7a84a68f0866a0a9cb5ef2107d444bd7648d8d85fc3",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "playbooks/php/webserver-setup.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "playbooks/phpmyadmin"
+  },
+  {
+   "chksum_sha256": "132d7899ff7b5d1aaa42f606ecd6d20215dac6cb2cebe4cde3baf3ed687812ae",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "playbooks/webserver01.yml"
+  },
+  {
+   "chksum_sha256": "14efe2b0becdd2b6bb7fb7da3b5fc9cbb62af5e6d5595a143a446558ede1af18",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "postfixadmin.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/apache"
+  },
+  {
+   "chksum_sha256": "e28ac557b7421e05d0d76087fd55764d1209c7ba2037722cfb1b106029a7c3c9",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/DIRECTORY_STRUCTURE.md"
+  },
+  {
+   "chksum_sha256": "4ee2729054c9aaabcd7957b3dd2dfa6916d45191d6aef5cef639b59823d8ee9f",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/QUICK_REFERENCE.md"
+  },
+  {
+   "chksum_sha256": "92b0400698d34cc850dd121ccca72fac99e39df050c1946a5388a4c47d4a8946",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/README.md"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/apache/defaults"
+  },
+  {
+   "chksum_sha256": "daf4e44f675637e2e57afed4dc041341004201976b21ed5a7362998041e8a323",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/defaults/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/apache/files"
+  },
+  {
+   "chksum_sha256": "c5f10f40826a41b22cbb82929b1af115d1086f74536506f963217e8654eb35f4",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/files/envvars"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/apache/handlers"
+  },
+  {
+   "chksum_sha256": "8f7edcfaaafcfd530a3f4b420cb0314c9c26970a93e0b012bb6ddde1ab8cf7fa",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/handlers/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/apache/meta"
+  },
+  {
+   "chksum_sha256": "77c2a63af440ef5292743fd4e2db6a5443b2186b4d07e95ab474070920493acd",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/meta/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/apache/tasks"
+  },
+  {
+   "chksum_sha256": "00e3554d2af6c3be13d7e03c5443aae9cfb42b2f0be64561898698d0c2949d6e",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/tasks/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/apache/templates"
+  },
+  {
+   "chksum_sha256": "482a79f773f55b83129a084af2e0d83b1292c8acae9974025706338bea8ce909",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/templates/apache2.conf.j2"
+  },
+  {
+   "chksum_sha256": "04345cf870fe27b8b074e45ebb293c2c228f0e89a95dd42ff02ab19d12b60612",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/templates/cgid.conf.j2"
+  },
+  {
+   "chksum_sha256": "5e1bd0711cc2608e9f1059ee07ebb7b51c187d002b3bf4c98adcd7808c755136",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/templates/other-vhosts-access-log.conf.j2"
+  },
+  {
+   "chksum_sha256": "bc0e4ad2e07fc022f398c45ccf22286a0bc768f7a69e52600348a179d6a65eed",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/templates/ports.conf.j2"
+  },
+  {
+   "chksum_sha256": "9f2c6d36aa6bdb27c70072a84e62cfaddaaf006fd2959c37f0608466667e3b36",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/templates/security.conf.j2"
+  },
+  {
+   "chksum_sha256": "72e2cc9b0b9da9ff200395df24dfaf6b7ac51ab76c6289a9d664a7f8d41f3fbd",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/templates/ssl.conf.j2"
+  },
+  {
+   "chksum_sha256": "067d07cc64bf6c78d404379f5ca0c2be679bc041f47feb27552ca2f6c1700a6b",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/templates/vhost-ssl.conf.j2"
+  },
+  {
+   "chksum_sha256": "5a15c851b6ba4113a6bf5a1f8994f7137414358946bbd8e52ce544cbc92c915b",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/templates/vhost.conf.j2"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/apache/vars"
+  },
+  {
+   "chksum_sha256": "43e3ab3f16b6fa68f63dbb80f4ca679a56fe53febc3011e8352c0ccfcd5d2282",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/vars/Debian.yml"
+  },
+  {
+   "chksum_sha256": "9a748ea53635d1b404d73cab7160b3251f67f6debaaff2d9eb50520ce2fecf60",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/apache/vars/RedHat.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/foomuuri"
+  },
+  {
+   "chksum_sha256": "a802a745a4133b30b2c80ba9eeab772af563f716e4285f61862ad1a139088764",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/foomuuri/README.md"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/foomuuri/defaults"
+  },
+  {
+   "chksum_sha256": "0594c369e65942971dc20d781a0e4d3bf8b29354a3912ec7328506bd33ce84e1",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/foomuuri/defaults/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/foomuuri/files"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/foomuuri/handlers"
+  },
+  {
+   "chksum_sha256": "2608afc3e9071d2ce0df21dc362140a0a0cfad91340dc96abf038764d93d6e39",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/foomuuri/handlers/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/foomuuri/meta"
+  },
+  {
+   "chksum_sha256": "e472b4699b15dcc9e4897acf762c5987806f792e36bd4c3f0b3abec716d83f74",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/foomuuri/meta/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/foomuuri/tasks"
+  },
+  {
+   "chksum_sha256": "3394afdbd8707108554dffb725eff9aa364e3fa17fe2bd3708684f3bfddc924a",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/foomuuri/tasks/configure.yml"
+  },
+  {
+   "chksum_sha256": "dfefce046abd3731a85b328bce31e3432a33f0e924096c84c956f2de7894ecae",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/foomuuri/tasks/install.yml"
+  },
+  {
+   "chksum_sha256": "64724c36013e0881b93314c9762572c66d7e17521ae8e17dc5978d93ca2983e3",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/foomuuri/tasks/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/foomuuri/templates"
+  },
+  {
+   "chksum_sha256": "a611f6187dcd66f0b28491f28de51fc3afad749e7837feb3990e60f6a5e9a006",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/foomuuri/templates/foomuuri.conf.j2"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/foomuuri/tests"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/foomuuri/vars"
+  },
+  {
+   "chksum_sha256": "2db2ac0a22fde8f887c31854a2aa0a84a56e50c4703064035415395f2d69bce6",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/foomuuri/vars/Archlinux.yml"
+  },
+  {
+   "chksum_sha256": "c41f0028ceb878759bc6b86eaf2af428811d5022fcbe63d359b9ad48cd68e9d9",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/foomuuri/vars/Debian.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/hetzner_network_override"
+  },
+  {
+   "chksum_sha256": "a511be92cb90a73b041021936dbc1cdb9e15da5327a6ef095055dfb294696330",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/hetzner_network_override/README.md"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/hetzner_network_override/defaults"
+  },
+  {
+   "chksum_sha256": "4ed83ae3ab6a707d9607baa89c59b00cb107faa176461acd882e38b310dfb7d0",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/hetzner_network_override/defaults/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/hetzner_network_override/handlers"
+  },
+  {
+   "chksum_sha256": "ba32f9d38fcb0f21ea5b385547578a1ce00edcb247fffa727ae5540dcfc5023f",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/hetzner_network_override/handlers/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/hetzner_network_override/meta"
+  },
+  {
+   "chksum_sha256": "ab820c967492703233af76da8e9c9d11ebb6242abc1c643de634f73bbbc27382",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/hetzner_network_override/meta/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/hetzner_network_override/tasks"
+  },
+  {
+   "chksum_sha256": "6e2f5731eef9db8a2ec24eb028bba8336ed3b3bba04249989ac67f12e07744af",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/hetzner_network_override/tasks/backup.yml"
+  },
+  {
+   "chksum_sha256": "af86919faa38aee7495c44e3027ed5ff73fb7ecf747587ccc7de3109d80c750c",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/hetzner_network_override/tasks/cloud_init.yml"
+  },
+  {
+   "chksum_sha256": "73ab71678f516066ada57ff74068ff1e71eebeed93fb53f19b21baa143ff467e",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/hetzner_network_override/tasks/detect.yml"
+  },
+  {
+   "chksum_sha256": "6d96c79d05e675b8ad83d3b6719e57889eff7eeacf836aa7fa0b0d891ee9a3fd",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/hetzner_network_override/tasks/dns.yml"
+  },
+  {
+   "chksum_sha256": "7cdc253c4bd5ebfa5c1164c627cea2b0ae40c0e264c5d7337beb1eef824f3b63",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/hetzner_network_override/tasks/main.yml"
+  },
+  {
+   "chksum_sha256": "54e5a2997e71275d69727f714e6720d19c901bea6c629f9f0189633328754ca6",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/hetzner_network_override/tasks/network.yml"
+  },
+  {
+   "chksum_sha256": "4d89593404d19062bd055646569eb43c9c9b3ee62c813ffbb2c3eb2e802c0975",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/hetzner_network_override/tasks/validate.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/hetzner_network_override/templates"
+  },
+  {
+   "chksum_sha256": "e5abba5ba835613f30e4411da0344077895b78f62240c80afe8ddf950fc0a9cf",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/hetzner_network_override/templates/dnsmasq.conf.j2"
+  },
+  {
+   "chksum_sha256": "42e804db15ea97c4a5afd725529b896dc2165d21cac910bd8ffce79e73f9634d",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/hetzner_network_override/templates/interfaces.j2"
+  },
+  {
+   "chksum_sha256": "d3292b5b3d4a6c8d635dff6699909a5d760480e9fb1c237fb86bf391225f1fef",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/hetzner_network_override/templates/recursor.conf.j2"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mailserver"
+  },
+  {
+   "chksum_sha256": "952730669f3553f51a422cd7b49963ead37a9459f392610f4e1dcd089ef2ef33",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/README.md"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mailserver/defaults"
+  },
+  {
+   "chksum_sha256": "68bc1c37a1c2c03bf0d5a10d107d9256eb7b9ea99c616ee0300ef04674f7339f",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/defaults/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mailserver/files"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mailserver/handlers"
+  },
+  {
+   "chksum_sha256": "98c8de6fde98b2606cf5ae8927b01746ddeaa66e085274df0aff82adfc1bd246",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/handlers/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mailserver/meta"
+  },
+  {
+   "chksum_sha256": "b5f0403bd12d18d04e8b6c6f488ece200ccb2d0fecae8fc2a432887b0f627571",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/meta/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mailserver/tasks"
+  },
+  {
+   "chksum_sha256": "16a4aa634ee21e1f2a3fad71c57ff6b5abbb703faa35c0665620459d0cc0518e",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/tasks/configure-clamav.yml"
+  },
+  {
+   "chksum_sha256": "f30229b8e9847e0b456fc37612714f82f12c27ad71322f1c43b8c9446c418ac3",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/tasks/configure-dovecot.yml"
+  },
+  {
+   "chksum_sha256": "dafd9465bac887c0a9713579e36014db37ab5bab65cca71664b66e9142d85767",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/tasks/configure-opendkim.yml"
+  },
+  {
+   "chksum_sha256": "a73c3740a357dce3b96258cd183a8f49fb213ec75f153bbc9dfa0d40f66da441",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/tasks/configure-postfix.yml"
+  },
+  {
+   "chksum_sha256": "8861166d7ce7daf34a99774fa69ed8294875a5878220c280e88bfd55e8d02461",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/tasks/configure-postfixadmin-database.yml"
+  },
+  {
+   "chksum_sha256": "25aa0aa5a8d084a05d92ecd7f0d167d4851b3d541661e1b81d34e2506095e5b1",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/tasks/configure-postfixadmin.yml"
+  },
+  {
+   "chksum_sha256": "60b38a0595108772fd02f637692de0c2dfa67be0895b88ccf1f26da24aaaaf86",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/tasks/configure-spamassassin.yml"
+  },
+  {
+   "chksum_sha256": "0e753b5bb219597a904361c8b2bfcd2cab4976df76926c4e24ee7c11993785b8",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/tasks/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mailserver/templates"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mailserver/templates/clamav"
+  },
+  {
+   "chksum_sha256": "647eb9e471ed03db12d5c063097a35c4ac69f6db1d184ae0a834d4414fd324c6",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/clamav/clamav-milter.conf.j2"
+  },
+  {
+   "chksum_sha256": "e4b0b255e650d257ece3e0a8a3ea4c2af9373b72db890ccd0255c48939e2b819",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/clamav/clamd.conf.j2"
+  },
+  {
+   "chksum_sha256": "13f1f810b39d99309f611ac34a2a413d4a712ee7afb1fc53e1e1cb96f9ce738c",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/clamav/freshclam.conf.j2"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mailserver/templates/dovecot"
+  },
+  {
+   "chksum_sha256": "3704e447b71296d3e1ad69e7c5ae2e0f0ed9a924d5a6e1d7cbdd7d41c54645cd",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/dovecot/10-auth.conf.j2"
+  },
+  {
+   "chksum_sha256": "e7e98cfc7a2182ce0e306cc90c4bbb1248e113eca5ef083613f02db691c8379c",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/dovecot/10-mail.conf.j2"
+  },
+  {
+   "chksum_sha256": "87c5032e594ed5fc9205b985df0dc4918af94bd66a9777ca45ae5d68415a0893",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/dovecot/10-master.conf.j2"
+  },
+  {
+   "chksum_sha256": "d8fc9894d87092e11bc0dcf25ba5fb358bd9f8ff21acd85465128842a7e70100",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/dovecot/10-ssl.conf.j2"
+  },
+  {
+   "chksum_sha256": "8ee3f8b164104ce4ee0ee15d108b4a3a36399f742f711432fd0e2e07968da92c",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/dovecot/20-lmtp.conf.j2"
+  },
+  {
+   "chksum_sha256": "5c293493688f09406b32c66e30f50582c066e92a7c06ceb9efd5ffa6b97aebd6",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/dovecot/auth-sql.conf.ext.j2"
+  },
+  {
+   "chksum_sha256": "37d0a92cb6b5e5386812215b6baa0858523b225e9623a8679d4cb9e7bbcf639a",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/dovecot/dovecot-sql.conf.ext.j2"
+  },
+  {
+   "chksum_sha256": "baacfff7acf9f2ff7840025336423338624e0f9d5b7c71c6df35d42ed9da1999",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/dovecot/dovecot.conf.j2"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mailserver/templates/opendkim"
+  },
+  {
+   "chksum_sha256": "a848ab67ac662615aaba79f96f23cb4ac31349b4fd58ac2bb9d94fe006cda5f9",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/opendkim/opendkim.conf.j2"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mailserver/templates/postfix"
+  },
+  {
+   "chksum_sha256": "0090d1545a54ffb7709a6db44d4e240d45b826f86394e8ddf3d1dfdb9b83133c",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/postfix/main.cf.j2"
+  },
+  {
+   "chksum_sha256": "d159dfbec1cfe38d29cd319a3d3915de387dd4e90eb7d080ff998e2455b5d09b",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/postfix/master.cf.j2"
+  },
+  {
+   "chksum_sha256": "8218d7b94779c4b6d118839316a677169ef2b3e538a2982d33d110aa683994e0",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/postfix/mysql-virtual-alias-domain-maps.cf.j2"
+  },
+  {
+   "chksum_sha256": "581c018803bfe2be780c0cf89e0111f15f5b4ac31f28f3625b78824c39300980",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/postfix/mysql-virtual-alias-maps.cf.j2"
+  },
+  {
+   "chksum_sha256": "7bf576b1a7e958b4e0a3de88755d9d09dc6e5729dd00e46bae3f4696592e44f8",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/postfix/mysql-virtual-mailbox-domains.cf.j2"
+  },
+  {
+   "chksum_sha256": "0bd3dff5113a668121704ea2332255f2692a72bf6c0aab40b63a378fa77d2c52",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/postfix/mysql-virtual-mailbox-maps.cf.j2"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mailserver/templates/postfixadmin"
+  },
+  {
+   "chksum_sha256": "0c3e113bbf9e0eecce88667f37024b277b53e30d31fc5903538058ed01a6c3ec",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/postfixadmin/config.local.php.j2"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mailserver/templates/spamassassin"
+  },
+  {
+   "chksum_sha256": "4ba7a12a61dab212243e9427fab9199b014bebe643c0e7213fbe9161cf9354a1",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/templates/spamassassin/local.cf.j2"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mailserver/vars"
+  },
+  {
+   "chksum_sha256": "30704b3ef4b66f5a2d7151bd5c8ce534973982d4d0a82556693487fd89489d25",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/vars/Debian-12.yml"
+  },
+  {
+   "chksum_sha256": "68c7758efbd20c2460d480ea1a5b080b3e34aeea0efc2780eaab191aeef905cc",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/vars/Debian-13.yml"
+  },
+  {
+   "chksum_sha256": "0ffcc4211288aa0d69fce2baa9e9cef668bcdc87c9a11f7e99878093e3f059d2",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/vars/Debian.yml"
+  },
+  {
+   "chksum_sha256": "1a1e9d52fb4b8cb7890e2fbfadb471746f34247e27034c33f24fbefd0b5ea958",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/vars/default.yml"
+  },
+  {
+   "chksum_sha256": "e81f6825fe657a7acdec53d9663bedb8845443051ccd9ea3875128bdd077d2a3",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mailserver/vars/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mariadb"
+  },
+  {
+   "chksum_sha256": "b2c5ba5a93521292a0578cb3f04c1acec2b3a416e6c41fef040fdb5626ac3edb",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/QUICKSTART.md"
+  },
+  {
+   "chksum_sha256": "a617b59c736f6508245524886f520490f0cdc0f9c698b7c3fb29c2df8ffaa774",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/README.md"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mariadb/defaults"
+  },
+  {
+   "chksum_sha256": "e1cdc9df995939b7875f1f6e4bb3621a81ce6090e6b2211a727ae28e1243eebb",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/defaults/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mariadb/handlers"
+  },
+  {
+   "chksum_sha256": "eaf03494efafb3c4c6fe891a1c47a230153ea33d868193da59887c67d5ca70ca",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/handlers/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mariadb/meta"
+  },
+  {
+   "chksum_sha256": "bd9751686cd9ffaae6e75b365504831722556a98055bf8561730ea3f49ad746c",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/meta/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mariadb/tasks"
+  },
+  {
+   "chksum_sha256": "9e7c5e7b5dfd8e1da6f8c78515d171c97f5241cc83cf809caa766733fbe95378",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/tasks/backup-databases.yml"
+  },
+  {
+   "chksum_sha256": "6c445f78a4db6dc68b5c3d17100caea6cc7cc834b4b730a0cc48c77b73bb242b",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/tasks/configure.yml"
+  },
+  {
+   "chksum_sha256": "6bef02aa2cf08523d16b892afd73a0c697a455f14edb3f4c4375c05f3c3302a9",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/tasks/databases.yml"
+  },
+  {
+   "chksum_sha256": "6b45bdba8bdca584791f1b1e97ea8ffd491f6c56813bf11163e58e007889d9c4",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/tasks/main.yml"
+  },
+  {
+   "chksum_sha256": "2bfe45ca4d2ba89ceac4f812f36f1548b397fc092066dc1b1ce5994cd988de23",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/tasks/replication.yml"
+  },
+  {
+   "chksum_sha256": "1fa1d63e90e043c56e0940d1865beb10700200ac3e829bfe123ab940dfc2e90d",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/tasks/secure-installation.yml"
+  },
+  {
+   "chksum_sha256": "ed43aba9fe29d1a5679a3898f806c79df386a381465e4fda5320ddbcc5f49061",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/tasks/setup-Debian.yml"
+  },
+  {
+   "chksum_sha256": "6f79fb1f67023177a8097a18080d930fedee8f4f4a199e0c046d815a3338d03e",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/tasks/setup-RedHat.yml"
+  },
+  {
+   "chksum_sha256": "9929feac038f06f4cde26b88c544091d205cef8b6f865606615a9f1a88983c30",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/tasks/users.yml"
+  },
+  {
+   "chksum_sha256": "98a0c91d4bb7ca4dc644e353c277c22abdce02194e752feb8801ecbb4c0d8473",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/tasks/variables.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mariadb/templates"
+  },
+  {
+   "chksum_sha256": "2a760450c0ec5e39babd1f00c22382c561433bc684beb05e0f5b7e0ecda723d9",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/templates/backup_database.sh.j2"
+  },
+  {
+   "chksum_sha256": "0e6086cf616a4cf6c2f552bd80b58d0c0cbc576f5a5d5c3b50346c8892ff3d88",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/templates/my.cnf.j2"
+  },
+  {
+   "chksum_sha256": "e67717c8272282547f0c6b7ebb201c6231648323ec61471454a8dcb63a584560",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/templates/root-my.cnf.j2"
+  },
+  {
+   "chksum_sha256": "8fd0308e75c96ce32743c29b1249ce2b2d77a52da4dea01e99fffdb54cd75ace",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/templates/user-my.cnf.j2"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/mariadb/vars"
+  },
+  {
+   "chksum_sha256": "6d82fc619cd787241648e3d520554ae0cc38beca0c393efca1023056a16311e2",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/vars/Debian.yml"
+  },
+  {
+   "chksum_sha256": "cb7e740396d803dec2ef403510a59e25f5efe0ee4bc32783a2aff88d85e3d136",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/mariadb/vars/RedHat.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/package_manager"
+  },
+  {
+   "chksum_sha256": "66205f2c7e2e0b799c2bd3a35560e4263420e5cc915e8f757b566dd948cf245a",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/package_manager/README.md"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/package_manager/defaults"
+  },
+  {
+   "chksum_sha256": "a7261a4a87a7f009e8114c20fbcbf55970918ff8cac5c6369c1a0ac239204f6a",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/package_manager/defaults/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/package_manager/handlers"
+  },
+  {
+   "chksum_sha256": "c6a81cde401e275c8ed26ae79502e46a705a85aa17fbbc2e73dd053503057fb1",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/package_manager/handlers/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/package_manager/meta"
+  },
+  {
+   "chksum_sha256": "daa9fce97becb67ff168431f273bdeeccdcf33a5a4a66e2deff03567e2e27a8b",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/package_manager/meta/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/package_manager/tasks"
+  },
+  {
+   "chksum_sha256": "8e58c0197c3bdf0b8bceaed949f4d06561d1f2ea0dcebda08af9273c2154b90a",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/package_manager/tasks/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/package_manager/vars"
+  },
+  {
+   "chksum_sha256": "542dde1535619f8622d293a3f0e13ba8c09d151d5f1f34f7d0f92f8424594a5a",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/package_manager/vars/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/php"
+  },
+  {
+   "chksum_sha256": "823d961041db60eb6d5c9addc4f06c947ef41524f26155e92780b922ca8e3115",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/php/README.md"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/php/defaults"
+  },
+  {
+   "chksum_sha256": "07816fa1ea151f8153a1c9b37f478a1f88e6307987119a0997fef793e2c5d2cb",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/php/defaults/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/php/handlers"
+  },
+  {
+   "chksum_sha256": "f3bbed41ba0963a3826e417b7d82dc42cde0b9889bd3828e2b68d730ea0ab89b",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/php/handlers/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/php/meta"
+  },
+  {
+   "chksum_sha256": "322de0a5c1eb4256ad059eaef7756f6ca588230360805216431ab0b934d013cc",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/php/meta/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/php/tasks"
+  },
+  {
+   "chksum_sha256": "b95cd9cf3a32b80628550916797adf59e65ae56d5bf8f0581f88d2f31c124866",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/php/tasks/apache.yml"
+  },
+  {
+   "chksum_sha256": "23c7ff85ff1bbc651a6193e63ac8002725e647a81afd29e5084998418c074fae",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/php/tasks/main.yml"
+  },
+  {
+   "chksum_sha256": "87fbcd0285531b73db5447a5a82dabf10e2417096c165be575f211bac49b9b01",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/php/tasks/setup-Debian.yml"
+  },
+  {
+   "chksum_sha256": "133a5508f9b0d0a1ccb1ba8078712d61168d8e8be84020ee1b226a2d8678f178",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/php/tasks/setup-RedHat.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/php/templates"
+  },
+  {
+   "chksum_sha256": "2d05a2dd3402dec32a415d86a8212af087dc6f7b9f59fc57a26778e6b1084ed6",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/php/templates/opcache.ini.j2"
+  },
+  {
+   "chksum_sha256": "e109725373e34312f85571cd0c9c80c988837efb0a85dcfcca4740437d14dae3",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/php/templates/php-fpm.conf.j2"
+  },
+  {
+   "chksum_sha256": "3b2fc5fdcbf74251b783142858157664f0ec09f7820835fc345fdf3cc459b18d",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/php/templates/php.ini.j2"
+  },
+  {
+   "chksum_sha256": "c37b3c85d4ed7973bd4fc324a34c252e535424222f7bbbfc842f735949896cec",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/php/templates/www.conf.j2"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/php/vars"
+  },
+  {
+   "chksum_sha256": "b4bd7d83b8d247e5cd6d1d478ba7c18e40eaaf81ab1a42ba069f8745695fe6c4",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/php/vars/Debian.yml"
+  },
+  {
+   "chksum_sha256": "d2cb22cf42d1a3d5e6b14799a029fe9a08176a2520a56010516cc794ea357f76",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/php/vars/RedHat.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/phpmyadmin"
+  },
+  {
+   "chksum_sha256": "b0c46d5515564834338b6aa6360c554dce7fc38f6703111e193a3707b92b04e2",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/phpmyadmin/README.md"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/phpmyadmin/defaults"
+  },
+  {
+   "chksum_sha256": "4d14a7d9eb875614cccd584ea01381e037d59f466942c3ea8bc35e9ba1ae99bf",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/phpmyadmin/defaults/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/phpmyadmin/handlers"
+  },
+  {
+   "chksum_sha256": "9421f73123acdb27b0ceeeede4f62861436cbbb15141e4412b888a079d2199cd",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/phpmyadmin/handlers/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/phpmyadmin/meta"
+  },
+  {
+   "chksum_sha256": "4483f6009ef92daf239d8bfe30b6490d8223c2bb3d84bb82a9eb6b231c5df8e3",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/phpmyadmin/meta/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/phpmyadmin/tasks"
+  },
+  {
+   "chksum_sha256": "b92c1635986b156b5385cf35d586c0ab20d5efd387d2884631a08ec47ed5bb11",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/phpmyadmin/tasks/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/phpmyadmin/templates"
+  },
+  {
+   "chksum_sha256": "820af50c3b16fece59f30507932d9268ec11111cd278107b1101e1b83d4030fb",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/phpmyadmin/templates/config.inc.php.j2"
+  },
+  {
+   "chksum_sha256": "0bbaccde67c18666a0683c68e0772b740108ed5769b111fcfc81b5f05de778d0",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/phpmyadmin/templates/phpmyadmin.conf.j2"
+  },
+  {
+   "chksum_sha256": "d94ea131333eeeab6751009bd2b852d73f18c929fa9a391e589d5888db58a417",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/phpmyadmin/templates/phpmyadmin.ini.j2"
+  },
+  {
+   "chksum_sha256": "051c27faeaef448f36da4545525f73e85fa62c6e78f3e49470e1d554d7bdea59",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/phpmyadmin/templates/phpmyadmin_nginx.conf.j2"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/postfixadmin"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/postfixadmin/defaults"
+  },
+  {
+   "chksum_sha256": "585400c3b6edd365cddb58f53ac0a7e94495bdf627d0cfe5abe79594f6ab6ec7",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/postfixadmin/defaults/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/postfixadmin/handlers"
+  },
+  {
+   "chksum_sha256": "49014911d015b94621ba9b7ac59481444216320baed70a55e09bb5670dd42376",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/postfixadmin/handlers/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/postfixadmin/meta"
+  },
+  {
+   "chksum_sha256": "4c525963f1eb5979eeebaf6d76abaf1f7186f903b6777d8020606a3b2498a8a2",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/postfixadmin/meta/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/postfixadmin/tasks"
+  },
+  {
+   "chksum_sha256": "7543ad0ea92ea878d17605dce10d34bc758b9e6cecb9acd72cd40b1f477711e6",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/postfixadmin/tasks/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/postfixadmin/templates"
+  },
+  {
+   "chksum_sha256": "fb7551fd46e8f42799de800a98637314e483cdb985939b7f52e0c562154eb130",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/postfixadmin/templates/config.local.php.j2"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/roundcube"
+  },
+  {
+   "chksum_sha256": "02b31610c0bc1f87a4fc245c0e071b9d1cc671443587bf6b9d1ef6d84929bc35",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/roundcube/README.md"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/roundcube/defaults"
+  },
+  {
+   "chksum_sha256": "e591d79adcad44a438db9473219a4e338bebfa5142a83acae3fca2caee08b2bf",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/roundcube/defaults/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/roundcube/handlers"
+  },
+  {
+   "chksum_sha256": "c6a9ba6b85cfdc7f757ed2ac27eef30edb65fdcedd85127388da43de47b5f267",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/roundcube/handlers/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/roundcube/meta"
+  },
+  {
+   "chksum_sha256": "359fe5054349038090a100cca2a5e33da65c87f52dc3d773d4989f09e12fa056",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/roundcube/meta/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/roundcube/tasks"
+  },
+  {
+   "chksum_sha256": "a0bf46536474ae67ba2f082cbfe93b88bdbf8e16e27ae43d38686e30e03c7d1c",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/roundcube/tasks/main.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/roundcube/templates"
+  },
+  {
+   "chksum_sha256": "7ae4f312dab0d8094539921756bcc69ef6f4258cb726d13f718d9b30f861e529",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/roundcube/templates/config.inc.php.j2"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "roles/roundcube/vars"
+  },
+  {
+   "chksum_sha256": "b77f94304c2787a1ac1d4bdf8aeb3fb043939074a88a649a1600eb3105f8589e",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/roundcube/vars/Debian.yml"
+  },
+  {
+   "chksum_sha256": "bf2e0696621322505aa24bdd5ff663f20788c444c99b4a5acd558654c3d928ee",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roles/roundcube/vars/RedHat.yml"
+  },
+  {
+   "chksum_sha256": "17ff309bc5f47945923856174638a2808096b2901c8a465eca676f0062ed2fdb",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "roundcube.yml"
+  },
+  {
+   "chksum_sha256": null,
+   "chksum_type": null,
+   "format": 1,
+   "ftype": "dir",
+   "name": "vault"
+  },
+  {
+   "chksum_sha256": "c2880c83f3c6fb158bee7f76ae9a0c868e3da0c2c1daeb1eef26f61e8bd8102c",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "vault/databases.yml"
+  },
+  {
+   "chksum_sha256": "8ddc0f55677866122c68f3ff919e3c9279d75e86fe870403cc6a9f69f61a9c31",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "vault/hetzner.yml"
+  },
+  {
+   "chksum_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "vault/keep"
+  },
+  {
+   "chksum_sha256": "c903ffb86e7af60464671f87314506ab967b813cceec097f2b49f177476e8325",
+   "chksum_type": "sha256",
+   "format": 1,
+   "ftype": "file",
+   "name": "vault/mail.yml"
   }
  ],
  "format": 1

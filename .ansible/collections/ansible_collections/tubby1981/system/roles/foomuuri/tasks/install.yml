@@ -3,10 +3,10 @@
   ansible.builtin.set_fact:
     foomuuri_install_method_resolved: >-
       {{
-        'aur' if (foomuuri_install_method == 'auto' and ansible_distribution == 'Archlinux') else
+        'aur' if (foomuuri_install_method == 'auto' and ansible_facts['distribution'] == 'Archlinux') else
         'package' if (foomuuri_install_method == 'auto' and (
-            (ansible_distribution == 'Debian' and (ansible_distribution_major_version | int) >= 12) or
-            (ansible_distribution == 'Ubuntu' and (ansible_distribution_version is version('24.10', '>=')))
+            (ansible_facts['distribution'] == 'Debian' and (ansible_facts['distribution_major_version'] | int) >= 12) or
+            (ansible_facts['distribution'] == 'Ubuntu' and (ansible_facts['distribution_version'] is version('24.10', '>=')))
         )) else
         'github' if foomuuri_install_method == 'auto' else
         foomuuri_install_method
@@ -18,28 +18,28 @@
 
 - name: Set OS-specific package list
   ansible.builtin.set_fact:
-    foomuuri_packages_list: "{{ foomuuri_required_packages[ansible_os_family] | default(foomuuri_required_packages['Debian']) }}"
+    foomuuri_packages_list: "{{ foomuuri_required_packages[ansible_facts['os_family']] | default(foomuuri_required_packages['Debian']) }}"
 
 - name: Install required dependencies (Debian/Ubuntu)
   ansible.builtin.package:
     name: "{{ foomuuri_packages_list }}"
     state: present
-  when: ansible_os_family == 'Debian'
+  when: ansible_facts['os_family'] == 'Debian'
 
 - name: Install required dependencies (Arch Linux)
   community.general.pacman:
     name: "{{ foomuuri_packages_list }}"
     state: present
-  when: ansible_distribution == 'Archlinux' and foomuuri_install_method_resolved != 'aur'
+  when: ansible_facts['distribution'] == 'Archlinux' and foomuuri_install_method_resolved != 'aur'
 
 - name: Package installation tasks (Debian/Ubuntu)
   when: foomuuri_install_method_resolved == "package"
   block:
     - name: Add Debian Backports repository
       ansible.builtin.apt_repository:
-        repo: "deb http://deb.debian.org/debian {{ ansible_distribution_release }}-backports main"
+        repo: "deb http://deb.debian.org/debian {{ ansible_facts['distribution_release'] }}-backports main"
         state: present
-      when: ansible_distribution == 'Debian'
+      when: ansible_facts['distribution'] == 'Debian'
 
     - name: Install Foomuuri from package manager
       ansible.builtin.package:

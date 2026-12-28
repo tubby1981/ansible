@@ -48,7 +48,7 @@ foomuuri_config: {}
 foomuuri_zones:
   - name: "public"
     interfaces:
-      - "{{ ansible_default_ipv4.interface | default('eth0') }}"
+      - "{{ ansible_facts['default_ipv4'].interface | default('eth0') }}"
 
 # Extra zones (use in host_vars/group_vars)
 foomuuri_extra_zones: []
