@@ -29,7 +29,9 @@ jobs:
         run: pip install ansible-core
 
       - name: Build collection
-        run: ansible-galaxy collection build --output-path dist
+        # Build outside the workspace: an in-tree output dir would end up
+        # as a stray empty 'dist/' entry in the published tarball.
+        run: ansible-galaxy collection build --output-path "${RUNNER_TEMP}/dist"
 
       - name: Create release and upload collection tarball
         env:
@@ -41,7 +43,7 @@ jobs:
               --title "$TAG" \
               --notes "Collection release ${TAG#v}: production target-state sync, deprecation fixes for ansible-core 2.22+, check-mode hardening, English documentation, hardened galaxy build_ignore. See CHANGELOG.md for the full change list."
           fi
-          gh release upload "$TAG" dist/*.tar.gz --clobber
+          gh release upload "$TAG" "${RUNNER_TEMP}"/dist/*.tar.gz --clobber
 
       - name: Publish to Ansible Galaxy
         continue-on-error: true
