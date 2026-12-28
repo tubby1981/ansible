@@ -3,7 +3,9 @@
 All notable changes to this Ansible repository are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased] — 2026-12-28
+## [Unreleased]
+
+## [1.0.7] — 2026-12-28
 
 Repository-wide sync toward an idempotent, reproducible production stack:
 all playbooks run clean under `--check --diff`, repeated runs are no-ops,

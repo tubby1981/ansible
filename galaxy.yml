@@ -1,7 +1,7 @@
 ---
 namespace: tubby1981
 name: system
-version: 1.0.6
+version: 1.0.7
 readme: README.md
 authors:
   - Tubby1981 <tubby1981@users.noreply.github.com>
@@ -50,3 +50,9 @@ build_ignore:
   - host_vars
   - group_vars
   - inventory
+  - vault
+  - MIGRATION.md
+  - .ansible
+  - tools
+  - '**/host_vars'
+  - '**/group_vars'
