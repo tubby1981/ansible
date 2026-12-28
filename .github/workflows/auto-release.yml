@@ -1,0 +1,55 @@
+---
+# Auto-release: when a version tag (v*) is pushed, create the GitHub
+# release (if missing), attach the built collection tarball and publish
+# to Ansible Galaxy (when a GALAXY_API_KEY secret is configured).
+name: Auto Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create release and attach collection
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Ansible
+        run: pip install ansible-core
+
+      - name: Build collection
+        run: ansible-galaxy collection build --output-path dist
+
+      - name: Create release and upload collection tarball
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "$TAG" \
+              --notes "Collection release ${TAG#v}: production target-state sync, deprecation fixes for ansible-core 2.22+, check-mode hardening, English documentation, hardened galaxy build_ignore. See CHANGELOG.md for the full change list."
+          fi
+          gh release upload "$TAG" dist/*.tar.gz --clobber
+
+      - name: Publish to Ansible Galaxy
+        continue-on-error: true
+        env:
+          GALAXY_API_KEY: ${{ secrets.GALAXY_API_KEY }}
+        run: |
+          if [ -n "$GALAXY_API_KEY" ]; then
+            ansible-galaxy collection publish dist/*.tar.gz --api-key "$GALAXY_API_KEY"
+          else
+            echo "GALAXY_API_KEY secret not set - skipping Galaxy publish"
+          fi

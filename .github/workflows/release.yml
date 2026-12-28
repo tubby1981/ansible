@@ -1,9 +1,12 @@
 ---
+# Manual fallback only: tag-driven releases are handled by
+# auto-release.yml (creates the release, attaches the collection
+# tarball and publishes to Galaxy). Trigger this workflow manually
+# to re-publish or re-upload after the fact.
 name: Release to Galaxy
 
 on:
-  release:
-    types: [published]
+  workflow_dispatch:
 
 jobs:
   deploy:
