@@ -1,0 +1,81 @@
+---
+# tasks file for webp_caching
+
+- name: Install webp (cwebp) package
+  ansible.builtin.apt:
+    name: webp
+    state: present
+
+- name: Ensure required Apache modules are enabled
+  community.general.apache2_module:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - rewrite
+    - headers
+  notify: Restart apache2
+
+- name: Install WebP upload conversion script
+  ansible.builtin.template:
+    src: webp-convert-uploads.sh.j2
+    dest: /usr/local/bin/webp-convert-uploads.sh
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Ensure conversion log exists with correct ownership
+  ansible.builtin.file:
+    path: "{{ webp_log }}"
+    state: touch
+    owner: "{{ webp_cron_user }}"
+    group: "{{ webp_cron_user }}"
+    mode: "0644"
+    modification_time: preserve
+    access_time: preserve
+
+- name: Install cron job for WebP conversion
+  ansible.builtin.template:
+    src: webp-convert-uploads.cron.j2
+    dest: /etc/cron.d/webp-convert-uploads
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Install logrotate configuration for the conversion log
+  ansible.builtin.template:
+    src: webp-convert-uploads.logrotate.j2
+    dest: /etc/logrotate.d/webp-convert-uploads
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Manage WebP/browser-caching block in WordPress .htaccess
+  ansible.builtin.blockinfile:
+    path: "{{ wp_docroot }}/.htaccess"
+    marker: "# {mark} ANSIBLE MANAGED WEBP/CACHE"
+    insertbefore: "^# BEGIN WordPress"
+    backup: true
+    content: |
+      # WEBP: serve the WebP variant to browsers that support it (uploads only).
+      # Conversion happens server-side via /usr/local/bin/webp-convert-uploads.sh
+      # (cron, every minute) - no WordPress plugin. A just-uploaded image may 404
+      # on its WebP variant for up to ~1 minute; negligible window.
+      <IfModule mod_rewrite.c>
+          RewriteEngine On
+          RewriteCond %{HTTP:Accept} image/webp
+          RewriteRule ^wp-content/uploads/(.+)\.(jpe?g|png)$ wp-content/uploads/$1.webp [T=image/webp,L]
+      </IfModule>
+
+      # BROWSERCACHING: make static assets cacheable for visitors (PageSpeed
+      # "Efficient cache lifetime" audit). Pure Apache via mod_headers. Dynamic
+      # theme files (css/main-color.css.php) end in .php and do not match.
+      <IfModule mod_headers.c>
+          # Images and fonts: 1 year (file names are unique/immutable)
+          <FilesMatch "\.(ico|jpg|jpeg|png|gif|webp|avif|svg|woff2?|ttf|eot|otf)$">
+              Header set Cache-Control "public, max-age=31536000"
+          </FilesMatch>
+          # CSS and JS: 30 days (WordPress bumps ?ver= on theme/core updates)
+          <FilesMatch "\.(css|js)$">
+              Header set Cache-Control "public, max-age=2592000"
+          </FilesMatch>
+      </IfModule>

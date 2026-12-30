@@ -5,6 +5,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- New `webp_caching` role: server-side JPEG/PNG → WebP conversion for
+  WordPress uploads (`cwebp` + per-minute cron), log file management with
+  logrotate, and an Ansible-managed `.htaccess` block providing WebP content
+  negotiation and browser caching headers. No WordPress plugins involved.
+
 ### Security
 
 - Vault files (`vault/*.yml`) are no longer tracked by git; only the

@@ -1,0 +1,15 @@
+---
+# WordPress document root; used to locate wp-content/uploads and .htaccess.
+wp_docroot: /var/www/handigerecepten.nl  # noqa: var-naming[no-role-prefix]
+
+# cwebp quality (0-100) for generated WebP files.
+webp_quality: 80  # noqa: var-naming[no-role-prefix]
+
+# Number of parallel cwebp worker processes (xargs -P).
+webp_parallel: 4  # noqa: var-naming[no-role-prefix]
+
+# Conversion log file; rotated by logrotate.
+webp_log: /var/log/webp-convert.log  # noqa: var-naming[no-role-prefix]
+
+# User the conversion script runs as (cron job and log ownership).
+webp_cron_user: www-data  # noqa: var-naming[no-role-prefix]

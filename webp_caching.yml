@@ -1,0 +1,8 @@
+---
+ - name: Configure WebP server-side conversion and browser caching
+   hosts: all
+   gather_facts: true
+   become: yes
+
+   roles:
+    - webp_caching

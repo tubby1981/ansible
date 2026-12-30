@@ -1,0 +1,23 @@
+---
+galaxy_info:
+  author: tubby1981
+  description: Role for server-side WebP conversion of WordPress uploads and Apache browser caching
+  license: MIT
+  min_ansible_version: "2.12"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+    - name: Ubuntu
+      versions:
+        - noble
+        - resolute
+  galaxy_tags:
+    - webp
+    - wordpress
+    - apache2
+    - caching
+    - performance
+
+dependencies: []

@@ -1,0 +1,9 @@
+{{ webp_log }} {
+    weekly
+    rotate 4
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 {{ webp_cron_user }} {{ webp_cron_user }}
+}

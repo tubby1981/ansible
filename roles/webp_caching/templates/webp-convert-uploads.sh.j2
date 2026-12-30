@@ -1,0 +1,29 @@
+#!/bin/bash
+# Convert new/changed jpg/png images in the WordPress uploads directory to
+# WebP (same base name, .webp extension). Runs every minute via cron; stays
+# silent when there is nothing to do. Purely server-side, no WordPress plugin.
+set -u
+
+UPLOADS="{{ wp_docroot }}/wp-content/uploads"
+LOG="{{ webp_log }}"
+
+RESULTS=$(find "$UPLOADS" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -print0 \
+  | xargs -0 -P {{ webp_parallel }} -n 1 bash -c '
+      src="$1"; dst="${src%.*}.webp"
+      # skip when the webp already exists and is not older than the source
+      if [ ! -f "$dst" ] || [ "$dst" -ot "$src" ]; then
+        if cwebp -q {{ webp_quality }} -quiet "$src" -o "$dst" 2>/dev/null; then
+          echo "OK"
+        else
+          echo "FAIL"
+          rm -f "$dst" 2>/dev/null
+        fi
+      fi
+    ' _ )
+
+OK=$(printf '%s\n' "$RESULTS" | grep -c '^OK$')
+FAIL=$(printf '%s\n' "$RESULTS" | grep -c '^FAIL$')
+
+if [ "${OK:-0}" -gt 0 ] || [ "${FAIL:-0}" -gt 0 ]; then
+    echo "[$(date '+%F %T')] converted=$OK failed=$FAIL" >> "$LOG"
+fi

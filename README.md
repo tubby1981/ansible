@@ -134,6 +134,15 @@ Deploy and manage Roundcube webmail with database integration, plugin support, a
 - 🔒 Security hardening (deny sensitive directories)
 - 🎨 Multiple themes and language support
 
+### webp_caching
+Server-side JPEG/PNG → WebP conversion for WordPress uploads and Apache browser caching — no WordPress plugins involved.
+
+- 🖼️ Automatic WebP conversion of new/changed uploads (cwebp + per-minute cron)
+- ⚡ WebP content negotiation via the `Accept` header (uploads only)
+- 📦 Browser caching headers: images/fonts 1 year, CSS/JS 30 days
+- 🗑️ Failed conversions cleaned up and logged; logrotate-managed log file
+- 🔒 Ansible-managed `.htaccess` block that never touches the WordPress-managed section
+
 ## 🚀 Installation
 
 ### Via Ansible Galaxy
@@ -188,6 +197,7 @@ ansible-galaxy collection install -r requirements.yml
 - [Hetzner Network Override Role Documentation](roles/hetzner_network_override/README.md)
 - [Mailserver Role Documentation](roles/mailserver/README.md)
 - [Roundcube Role Documentation](roles/roundcube/README.md)
+- [WebP Caching Role Documentation](roles/webp_caching/README.md)
 - [Example Playbooks](playbooks/)
 - [Contributing Guidelines](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
