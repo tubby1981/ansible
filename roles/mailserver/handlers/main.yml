@@ -17,6 +17,20 @@
   # the file has changed and the map must be updated.
   changed_when: true
 
+- name: Postmap tls_policy
+  ansible.builtin.command: postmap /etc/postfix/tls_policy
+  changed_when: true
+
+- name: Restart rspamd
+  ansible.builtin.systemd:
+    name: rspamd
+    state: restarted
+  # Rspamd is installed fresh by the mailserver role. In check mode the
+  # package install is only simulated, so the unit does not exist yet and
+  # the restart would fail with "Could not find the requested service".
+  # Skip the handler in check mode; in a real run it executes normally.
+  when: not ansible_check_mode
+
 - name: Restart dovecot
   ansible.builtin.systemd:
     name: dovecot

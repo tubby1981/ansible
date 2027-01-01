@@ -1,0 +1,60 @@
+---
+# ===================================
+# Fail2ban Role Default Variables
+# ===================================
+
+# Enable fail2ban installation and service
+fail2ban_enabled: true
+
+# Packages to install
+fail2ban_packages:
+  - fail2ban
+
+# Default jail parameters (rendered into the [DEFAULT] section of
+# jail.local). Tuned for a mail server: 3600s ban, 60s findtime
+# ("bansearch"), 5 retries. Individual jails can override these.
+fail2ban_bantime: 3600
+fail2ban_findtime: 60
+fail2ban_maxretry: 5
+
+# Ban action: fail2ban's native nftables action. It manages its own
+# nftables table (inet f2b-table), independent of foomuuri, so the
+# firewall role does not need to know about the jails.
+fail2ban_banaction: nftables
+
+# E-mail notification on bans. Set fail2ban_notify_email to a reachable
+# address to enable; empty (default) disables notifications. Delivered via
+# the local sendmail binary (postfix provides it), so the mail stack should
+# be up for delivery. Per-jail opt-out: set `notify: false` on a jail.
+fail2ban_notify_email: ""
+
+# Sender address for ban notifications (empty = fail2ban@<fqdn>).
+fail2ban_notify_sender: ""
+
+# Addresses that are never banned.
+# IMPORTANT: add your own/admin IPs here, otherwise a failed login from
+# your own connection can ban you.
+fail2ban_ignoreip:
+  - "127.0.0.1/8"
+  - "::1"
+
+# Jails to enable. Each entry supports:
+#   name      (required)  jail name
+#   filter    (required)  filter name, optionally with parameters,
+#                         e.g. postfix[mode=auth]
+#   logpath   log file(s) (omit for backend: systemd jails)
+#   backend   e.g. systemd (uses the filter's journalmatch)
+#   port      ports blocked for banned IPs (comma separated)
+#   bantime / findtime / maxretry   per-jail overrides
+#   options   dict with extra jail options
+#
+# Examples (see host_vars for the actual mail/web server setup):
+#   - name: postfix
+#     filter: postfix
+#     logpath: /var/log/mail.log
+#     port: 25,465,587
+#   - name: dovecot
+#     filter: dovecot
+#     backend: systemd
+#     port: 993
+fail2ban_jails: []

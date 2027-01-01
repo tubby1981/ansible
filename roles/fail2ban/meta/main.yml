@@ -1,0 +1,28 @@
+---
+galaxy_info:
+  role_name: fail2ban
+  namespace: tubby1981
+  author: Tubby1981
+  description: >-
+    Ansible role for installing and configuring fail2ban with
+    configurable jails (postfix, postfix-sasl, dovecot, apache-auth,
+    WordPress) using the native nftables ban action, which coexists
+    with the foomuuri firewall.
+  license: MIT
+  min_ansible_version: "2.12"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+  galaxy_tags:
+    - fail2ban
+    - security
+    - hardening
+    - brute-force
+    - nftables
+    - linux
+    - debian
+    - infrastructure
+
+dependencies: []

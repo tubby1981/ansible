@@ -10,10 +10,10 @@ protocol lmtp {
   # Dovecot 2.4 otherwise returns: 550 User doesn't exist
   auth_username_format = %{user | lower}
 
-  # Enable Sieve if needed
-  #{
-  #mail_plugins {
-  #  sieve = yes
-  # }
-  #}
+  # Enable the Sieve plugin for LMTP delivery. This runs the global
+  # "before" scripts (spam-to-Junk filing, see conf.d/90-sieve.conf) and
+  # any personal sieve scripts. Without this, sieve scripts are ignored.
+  mail_plugins {
+    sieve = yes
+  }
 }

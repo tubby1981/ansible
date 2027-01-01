@@ -35,4 +35,4 @@
         msg:
           - "Web server setup complete!"
           - "PHP {{ php_version }} installed"
-          - "phpMyAdmin accessible at: http://{{ ansible_fqdn }}/{{ phpmyadmin_url_path }}"
+          - "phpMyAdmin accessible at: http://{{ ansible_facts['fqdn'] }}/{{ phpmyadmin_url_path }}"

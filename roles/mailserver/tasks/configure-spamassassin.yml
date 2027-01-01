@@ -53,7 +53,10 @@
   notify: Restart spamd
   tags: [spamassassin, antispam]
 
-- name: Configure Postfix to use SpamAssassin
+# SpamAssassin is no longer wired into Postfix: rspamd is the active spam
+# filter (milter). The transport below was orphaned — nothing referenced it
+# (no transport_maps) — so it is only installed when rspamd is disabled.
+- name: Configure Postfix to use SpamAssassin (only when rspamd is disabled)
   ansible.builtin.blockinfile:
     path: /etc/postfix/master.cf
     marker: "# {mark} ANSIBLE MANAGED BLOCK - SpamAssassin"
@@ -62,6 +65,20 @@
       spamassassin unix -       n       n       -       -       pipe
         user=spamd argv=/usr/bin/spamc -f -e /usr/sbin/sendmail -oi -f ${sender} ${recipient}
     insertafter: EOF
+  when: not (mailserver_rspamd_enabled | default(true))
+  notify: Restart postfix
+  tags: [spamassassin, antispam]
+
+- name: Remove orphaned SpamAssassin transport from master.cf
+  ansible.builtin.blockinfile:
+    path: /etc/postfix/master.cf
+    marker: "# {mark} ANSIBLE MANAGED BLOCK - SpamAssassin"
+    block: |
+      # SpamAssassin filter
+      spamassassin unix -       n       n       -       -       pipe
+        user=spamd argv=/usr/bin/spamc -f -e /usr/sbin/sendmail -oi -f ${sender} ${recipient}
+    state: absent
+  when: mailserver_rspamd_enabled | default(true)
   notify: Restart postfix
   tags: [spamassassin, antispam]
 

@@ -35,4 +35,7 @@ Socket                  inet:8891@localhost
 PidFile                 /run/opendkim/opendkim.pid
 
 # Performance
-MinimumKeyBits          1024
+# Reject keys smaller than 2048 bit (current keys are 2048-bit; the old
+# 1024-bit key in DNS must be replaced — see the DKIM DNS section in the
+# role README)
+MinimumKeyBits          2048

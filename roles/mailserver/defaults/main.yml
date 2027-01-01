@@ -53,7 +53,8 @@ mailserver_default_folders:
   - Sent
 
 # Dovecot
-mailserver_dovecot_protocols: "imap pop3 lmtp"
+# IMAP-only (no POP3); "sieve" enables the ManageSieve service (port 4190)
+mailserver_dovecot_protocols: "imap lmtp sieve"
 mailserver_dovecot_mail_driver: maildir
 mailserver_dovecot_mail_path: ~/Maildir
 mailserver_dovecot_mail_home: /var/mail/vhosts/%{user|domain}/%{user|username}
@@ -62,7 +63,15 @@ mailserver_dovecot_mail_home: /var/mail/vhosts/%{user|domain}/%{user|username}
 mailserver_phpmyadmin_url_path: "phpmyadmin"
 mailserver_phpmyadmin_restrict_access: true
 
-# Anti-Spam (SpamAssassin)
+# Anti-Spam (Rspamd — the active spam filter, milter on port 10026)
+mailserver_rspamd_enabled: true
+mailserver_rspamd_milter_port: 10026
+mailserver_rspamd_packages:
+  - rspamd
+  - redis-server
+
+# Anti-Spam (SpamAssassin — kept installed for compatibility, but no
+# longer wired into Postfix while rspamd is the active filter)
 mailserver_spamassassin_enabled: true
 mailserver_spamassassin_required_score: 5.0
 mailserver_spamassassin_use_bayes: 1
@@ -74,7 +83,24 @@ mailserver_clamav_max_scan_size: "100M"
 mailserver_clamav_max_file_size: "25M"
 
 # Postfix Message
-mailserver_postfix_message_size_limit: 52428800
+# 25 MB: kept in sync with clamav-milter MaxFileSize — larger messages
+# would not be virus-scanned (see main.cf).
+mailserver_postfix_message_size_limit: 26214400
+
+# Milter default action when a milter is unavailable:
+#   tempfail = fail-closed (defer mail; no unscanned/unsigned mail accepted)
+#   accept   = fail-open (mail flows, but unscanned/unsigned)
+mailserver_postfix_milter_default_action: "tempfail"
+
+# TLS cipher suites (Mozilla "intermediate" profile, TLS 1.2+). The line
+# continuation (backslash) keeps this a single-line string without
+# inserting spaces.
+mailserver_postfix_tls_ciphers: "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:\
+  ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384"
+
+# Dovecot quota and sieve
+mailserver_dovecot_default_quota: "1G"
+mailserver_dovecot_sieve_before_path: "/var/lib/dovecot/sieve.d"
 
 # System
 mailserver_timezone: "UTC"

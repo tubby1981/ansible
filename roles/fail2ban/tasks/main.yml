@@ -1,0 +1,56 @@
+---
+# Fail2ban role - main tasks
+# Brute-force protection with configurable jails and the native
+# nftables ban action (coexists with foomuuri).
+
+- name: Install fail2ban
+  ansible.builtin.package:
+    name: "{{ fail2ban_packages }}"
+    state: present
+  when: fail2ban_enabled
+  tags: [fail2ban, packages]
+
+- name: Deploy custom WordPress filter
+  ansible.builtin.template:
+    src: filter.d/wordpress.conf.j2
+    dest: /etc/fail2ban/filter.d/wordpress.conf
+    owner: root
+    group: root
+    mode: '0644'
+  when:
+    - fail2ban_enabled
+    - fail2ban_jails | selectattr('filter', 'equalto', 'wordpress') | list | length > 0
+  notify: Restart fail2ban
+  tags: [fail2ban]
+
+- name: Deploy fail2ban mail-notify action (ban e-mail notifications)
+  ansible.builtin.template:
+    src: action.d/mail-notify.conf.j2
+    dest: /etc/fail2ban/action.d/mail-notify.conf
+    owner: root
+    group: root
+    mode: '0644'
+  when:
+    - fail2ban_enabled
+    - fail2ban_notify_email | length > 0
+  notify: Restart fail2ban
+  tags: [fail2ban]
+
+- name: Deploy fail2ban jail.local
+  ansible.builtin.template:
+    src: jail.local.j2
+    dest: /etc/fail2ban/jail.local
+    owner: root
+    group: root
+    mode: '0644'
+  when: fail2ban_enabled
+  notify: Restart fail2ban
+  tags: [fail2ban]
+
+- name: Ensure fail2ban is started and enabled
+  ansible.builtin.systemd:
+    name: fail2ban
+    state: started
+    enabled: true
+  when: fail2ban_enabled
+  tags: [fail2ban, service]

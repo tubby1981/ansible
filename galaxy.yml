@@ -1,7 +1,7 @@
 ---
 namespace: tubby1981
 name: system
-version: 1.0.7
+version: 1.1.0
 readme: README.md
 authors:
   - Tubby1981 <tubby1981@users.noreply.github.com>
@@ -12,8 +12,8 @@ description: >-
   for Apache2 webserver with Let's Encrypt SSL, MariaDB database server,
   PHP and phpMyAdmin support, Hetzner Cloud network automation with 
   PowerDNS Recursor for recursive DNS resolution, production-ready 
-  mail server with Postfix, Dovecot, PostfixAdmin, SpamAssassin, ClamAV, 
-  OpenDKIM, and Roundcube webmail with full IMAP/SMTP integration.
+  mail server with Postfix, Dovecot, PostfixAdmin, Rspamd, ClamAV, 
+  OpenDKIM, and Roundcube webmail with full IMAP/SMTP integration, plus Fail2ban brute-force protection and WebP conversion for WordPress.
 license: MIT
 tags:
   - firewall
@@ -33,6 +33,10 @@ tags:
   - postfix
   - dovecot
   - spamassassin
+  - rspamd
+  - fail2ban
+  - clamav
+  - opendkim
   - webmail
   - automation
   - devops

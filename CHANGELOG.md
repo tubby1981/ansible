@@ -5,12 +5,89 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.1.0] — 2027-01-01
+
 ### Added
 
 - New `webp_caching` role: server-side JPEG/PNG → WebP conversion for
   WordPress uploads (`cwebp` + per-minute cron), log file management with
   logrotate, and an Ansible-managed `.htaccess` block providing WebP content
   negotiation and browser caching headers. No WordPress plugins involved.
+- New `fail2ban` role (playbook `fail2ban.yml`): declarative jails
+  (`fail2ban_jails`) rendered into `jail.local`, native `nftables` ban
+  action (own `inet f2b-table`, coexists with foomuuri), defaults tuned
+  for a mail server (bantime 3600 / findtime 60 / maxretry 5) and a
+  custom `wordpress` filter for the WordPress login/xmlrpc endpoints.
+  Mail host jails: `postfix`, `postfix-sasl`, `dovecot`; web host jails:
+  `apache-auth`, `wordpress`.
+- fail2ban ban notifications: optional `mail-notify` action chained after
+  the ban action; e-mails the admin on every ban via the local
+  postfix/sendmail (no whois/logpath dependency, so the systemd-backend
+  dovecot jail is covered too). Enable via `fail2ban_notify_email`;
+  per-jail opt-out with `notify: false`.
+- Rspamd spam filtering (`configure-rspamd.yml`): installed from the
+  distribution with Redis for Bayes; runs as a milter on port 10026
+  (prepended to `smtpd_milters`), does spam scoring + SPF/DKIM/DMARC
+  verification and marks spam with `X-Spam-Flag: YES`. A global Dovecot
+  sieve "before" script (`90-sieve.conf` + `10-spam-to-junk.sieve`,
+  pre-compiled with `sievec`) files flagged mail into **Junk**.
+- Postfix TLS relay policy: `smtp_tls_policy_maps = hash:/etc/postfix/tls_policy`
+  enforcing `encrypt` towards the configured relay (`[mail.solcon.nl]:587`),
+  with a `postmap` handler; `smtp_tls_security_level = may` remains as fallback.
+- Dovecot quota (`90-quota.conf`): per-user default quota (1G, variable
+  `mailserver_dovecot_default_quota`) + IMAP QUOTA extension; prevents
+  disk exhaustion.
+- Apache global access log (`CustomLog .../access.log vhost_combined`) —
+  required by the fail2ban apache/wordpress jails.
+- Role README: DKIM DNS-record sync procedure (manual DNS action), key
+  rotation notes, milter `tempfail` vs `accept` trade-off, Spamhaus
+  registration and DMARC `p=reject` follow-up.
+
+### Changed
+
+- **clamav-milter now listens on `127.0.0.1:8890`** (was 8891, colliding
+  with OpenDKIM — see Fixed). `smtpd_milters` is now
+  `inet:127.0.0.1:10026, inet:127.0.0.1:8890, inet:127.0.0.1:8891`.
+- `milter_default_action` changed from `accept` to `tempfail`
+  (fail-closed; configurable via `mailserver_postfix_milter_default_action`).
+- Dovecot is IMAP-only: plain IMAP (143), POP3 (110/995) listeners
+  removed; `mailserver_dovecot_protocols` is now `imap lmtp sieve`.
+  ManageSieve stays on 4190 (deprecated port 2000 listener removed via
+  the new `20-managesieve.conf` template).
+- foomuuri `mail-services` macro (mail host): now `25, 465, 587, 993,
+  4190` — port 143 removed (995 dropped with POP3), and 9001 removed
+  (nothing listens on it; it was copied from a tubby1981 example macro,
+  not a standard mail port).
+- **Mailstack geconsolideerd op `srv.handigerecepten.nl`.** De oude,
+  uitgefaseerde host `mail.handigerecepten.nl` (149.210.212.110) is uit
+  de inventory gehaald en diens `host_vars/`-map is verwijderd. De mail
+  fail2ban-jails (`postfix`, `postfix-sasl`, `dovecot`) zijn samengevoegd
+  in `host_vars/srv.handigerecepten.nl/fail2ban.yml` naast de web-jails,
+  en srv z'n foomuuri `mail-services`-macro is vervangen door de geharde
+  expliciete-poorten versie hierboven. De mail-identiteit blijft
+  `mail.handigerecepten.nl` (postfix `myhostname`; PTR van 46.224.49.181).
+- `message_size_limit` lowered 50MB → 25MB (`26214400`) to match
+  clamav-milter `MaxFileSize` so no message escapes virus scanning.
+- OpenDKIM `MinimumKeyBits` 1024 → 2048.
+- TLS cipher suites: explicit Mozilla "intermediate" list instead of
+  `high` (`mailserver_postfix_tls_ciphers`).
+- SpamAssassin: orphaned `master.cf` transport removed (rspamd is the
+  active filter); spamd is kept installed but no longer wired in.
+
+### Fixed
+
+- **ClamAV-milter never ran**: it and OpenDKIM both bound
+  `127.0.0.1:8891`, so clamav-milter crashed with "Address already in
+  use" and incoming mail was never virus-scanned. Fixed by moving
+  clamav-milter to 8890 and wiring it into `smtpd_milters`.
+- **Spam filtering was not connected**: spamd ran but nothing used it
+  (no `transport_maps`, empty `90-sieve.conf`, orphaned `master.cf`
+  path). Replaced by the rspamd milter + sieve Junk filing described above.
+- Removed dead `broken_sasl_auth_clients = yes` and
+  `smtpd_sasl_local_domain = $myhostname` from `main.cf`; removed the
+  obsolete saslauthd `/etc/postfix/sasl/smtpd.conf` (SASL is handled by
+  Dovecot) and the legacy `dovecot` pipe transport in `master.cf`.
+- clamd `LocalSocketMode` 666 → 660.
 
 ### Security
 
@@ -18,6 +95,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `vault/keep` placeholders remain. The `.gitignore` rules were fixed
   (a `vaults/` typo meant they never matched). The README now documents
   how to create and use the vaults.
+- `auth-sql.conf.ext` (Dovecot, contains the DB password) is now mode
+  `0640 root:dovecot` (was 0644 world-readable); the postfix `mysql-*`.
+  cf files stay `0640 root:postfix` and `sasl_passwd` `0600 root`.
+  All DB/relay passwords come from ansible-vault variables — no
+  cleartext secrets in the repo.
+- fail2ban brute-force protection for SMTP/IMAP (mail host) and
+  Apache/WordPress (web server), see Added.
+
+### Documentation
+
+- DKIM DNS record is stale on the live server (1024-bit in DNS vs
+  2048-bit on disk): documented as a required manual DNS update in the
+  role README and via a deployment warning task.
 
 ## [1.0.7] — 2026-12-28
 

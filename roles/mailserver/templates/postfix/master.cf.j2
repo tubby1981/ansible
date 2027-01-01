@@ -67,11 +67,8 @@ scache    unix  -       -       y       -       1       scache
 policyd-spf  unix  -    n       n       -       0       spawn
   user=policyd-spf argv=/usr/bin/policyd-spf
 
-{% if mailserver_server_mode in ['mailboxes', 'both'] %}
-# Dovecot LMTP for local delivery to mailboxes
-dovecot   unix  -       n       n       -       -       pipe
-  flags=DRhu user=vmail:vmail argv=/usr/lib/dovecot/dovecot-lmtp -f ${sender} -d ${recipient}
-{% endif %}
+{# Legacy "dovecot" pipe transport removed: virtual_transport uses the
+   built-in lmtp service (lmtp:unix:private/dovecot-lmtp). #}
 
 {% if mailserver_postfix_require_postlog | default(false) %}
 # Postlog service (required in Postfix 3.6+)

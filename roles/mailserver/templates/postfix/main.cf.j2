@@ -26,14 +26,21 @@ smtp_sasl_password_maps = hash:/etc/postfix/sasl_passwd
 smtp_sasl_security_options = noanonymous
 smtp_sasl_tls_security_options = noanonymous
 
+# Enforce TLS (encrypt) towards the configured relay host; "may" remains
+# as the fallback security level for any other relay host.
+smtp_tls_policy_maps = hash:/etc/postfix/tls_policy
 smtp_tls_security_level = may
 smtp_tls_CAfile = /etc/ssl/certs/ca-certificates.crt
 {% else %}
 relayhost =
 {% endif %}
 mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
+# mailbox_size_limit stays 0 (no per-message cap); total mailbox usage is
+# capped by the Dovecot quota (see conf.d/90-quota.conf, default 1G)
 mailbox_size_limit = 0
 recipient_delimiter = +
+# Kept in sync with clamav-milter MaxFileSize ({{ mailserver_clamav_max_file_size }}):
+# messages larger than the scanner's limit would not be virus-scanned.
 message_size_limit = {{ mailserver_postfix_message_size_limit }}
 
 # ========================================
@@ -76,9 +83,10 @@ smtpd_tls_key_file = {{ mailserver_ssl_certificate_key }}
 smtpd_tls_security_level = may
 smtpd_tls_auth_only = yes
 smtpd_tls_protocols = !SSLv2, !SSLv3, !TLSv1, !TLSv1.1
-smtpd_tls_ciphers = high
+# Mozilla "intermediate" cipher list (TLS 1.2+) instead of the generic "high"
+smtpd_tls_ciphers = {{ mailserver_postfix_tls_ciphers }}
 smtpd_tls_mandatory_protocols = !SSLv2, !SSLv3, !TLSv1, !TLSv1.1
-smtpd_tls_mandatory_ciphers = high
+smtpd_tls_mandatory_ciphers = {{ mailserver_postfix_tls_ciphers }}
 smtpd_tls_session_cache_database = btree:${data_directory}/smtpd_scache
 smtpd_tls_loglevel = 1
 smtpd_tls_received_header = yes
@@ -102,8 +110,6 @@ smtpd_sasl_type = dovecot
 smtpd_sasl_path = private/auth
 smtpd_sasl_auth_enable = yes
 smtpd_sasl_security_options = noanonymous
-smtpd_sasl_local_domain = $myhostname
-broken_sasl_auth_clients = yes
 {% endif %}
 
 # ========================================
@@ -121,11 +127,28 @@ smtpd_data_restrictions = reject_unauth_pipelining,permit
 policyd-spf_time_limit = 3600
 
 # ========================================
-# DKIM Milter Configuration (ClamAV + OpenDKIM)
+# Milter Configuration (Rspamd + ClamAV + OpenDKIM)
 # ========================================
-milter_default_action = accept
+# Milter chain (order matters):
+#   {{ mailserver_rspamd_milter_port }}  rspamd        spam scoring + SPF/DKIM/DMARC verification
+#   8890            clamav-milter virus scanning (OnInfected Reject)
+#   8891            opendkim      DKIM signing of outgoing mail
+#
+# milter_default_action trade-off (availability vs. security):
+#   tempfail (fail-closed, chosen): when a milter is unavailable, incoming
+#     mail is deferred and retried later — no unscanned or unsigned mail is
+#     accepted. Downside: a milter outage delays all mail.
+#   accept (fail-open): mail keeps flowing during a milter outage, but
+#     arrives unscanned/unsigned. Set
+#     mailserver_postfix_milter_default_action to "accept" to prefer
+#     availability over security.
+milter_default_action = {{ mailserver_postfix_milter_default_action }}
 milter_protocol = 6
-smtpd_milters = inet:127.0.0.1:8891
+{% if mailserver_rspamd_enabled | default(true) %}
+smtpd_milters = inet:127.0.0.1:{{ mailserver_rspamd_milter_port }}, inet:127.0.0.1:8890, inet:127.0.0.1:8891
+{% else %}
+smtpd_milters = inet:127.0.0.1:8890, inet:127.0.0.1:8891
+{% endif %}
 non_smtpd_milters = $smtpd_milters
 
 # ========================================

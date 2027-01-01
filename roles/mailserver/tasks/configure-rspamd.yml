@@ -1,0 +1,110 @@
+---
+# Rspamd spam filtering (milter) configuration
+#
+# Rspamd replaces the un-wired SpamAssassin/spamd setup as the active
+# spam filter. It runs as a milter in front of ClamAV and OpenDKIM:
+#   rspamd ({{ mailserver_rspamd_milter_port }}) -> clamav-milter (8890) -> opendkim (8891)
+#
+# Responsibilities:
+#   - spam scoring (Bayes via Redis, RBLs, content rules)
+#   - SPF/DKIM/DMARC verification (OpenDKIM keeps signing outgoing mail)
+#   - marking spam with X-Spam-Flag: YES (filed into Junk by dovecot sieve)
+
+- name: Install Rspamd and Redis packages via package_manager
+  ansible.builtin.include_role:
+    name: package_manager
+  vars:
+    package_manager_names: "{{ mailserver_rspamd_packages | default(['rspamd', 'redis-server']) }}"
+    package_manager_state: present
+  tags: [rspamd, antispam]
+
+- name: Ensure Rspamd local.d directory exists
+  ansible.builtin.file:
+    path: /etc/rspamd/local.d
+    state: directory
+    mode: '0755'
+  tags: [rspamd, antispam]
+
+- name: Configure Rspamd milter socket (proxy worker)
+  ansible.builtin.template:
+    src: rspamd/worker-proxy.inc.j2
+    dest: /etc/rspamd/local.d/worker-proxy.inc
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart rspamd
+  tags: [rspamd, antispam]
+
+- name: Configure Rspamd Redis backend
+  ansible.builtin.template:
+    src: rspamd/redis.conf.j2
+    dest: /etc/rspamd/local.d/redis.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart rspamd
+  tags: [rspamd, antispam]
+
+- name: Configure Rspamd milter headers (X-Spam-Flag spam marking)
+  ansible.builtin.template:
+    src: rspamd/milter_headers.conf.j2
+    dest: /etc/rspamd/local.d/milter_headers.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart rspamd
+  tags: [rspamd, antispam]
+
+- name: Check Rspamd configuration syntax
+  ansible.builtin.command: rspamadm configtest
+  register: mailserver_rspamd_configtest
+  changed_when: false
+  failed_when: mailserver_rspamd_configtest.rc != 0
+  tags: [rspamd, antispam]
+
+# daemon_reload: redis-server/rspamd are freshly installed by the
+# package_manager task above. systemd may not have picked up the new unit
+# files yet, which makes the start fail with "Could not find the requested
+# service"; reload the unit files first so the start is robust.
+#
+# when: not ansible_check_mode — in check mode the package_manager task
+# above only simulates the install, so redis-server/rspamd are not on the
+# system yet and the systemd module would fail with "Could not find the
+# requested service". The guard keeps --check runs green; in a real run
+# these tasks execute normally.
+#
+# Redis: state=started is enough — it only needs to be running for rspamd
+# to connect to; our redis.conf is rspamd's client config, not Redis
+# server config, so no Redis restart is required.
+#
+# Rspamd: state=restarted (NOT started). The Debian rspamd package is
+# auto-started on install with the shipped default config (milter on
+# localhost:11332). `state: started` is a no-op for an already-running
+# service, so it would never pick up the bind_socket from our
+# worker-proxy.inc — rspamd would keep listening on 11332 and the
+# wait_for below on our configured port would time out. A restart makes
+# rspamd load the freshly deployed config (milter port, redis, headers).
+- name: Start and enable Redis
+  ansible.builtin.systemd:
+    name: redis-server
+    state: started
+    enabled: true
+    daemon_reload: true
+  when: not ansible_check_mode
+  tags: [rspamd, antispam]
+
+- name: Start and enable Rspamd
+  ansible.builtin.systemd:
+    name: rspamd
+    state: restarted
+    enabled: true
+    daemon_reload: true
+  when: not ansible_check_mode
+  tags: [rspamd, antispam]
+
+- name: Wait for Rspamd milter socket to be available
+  ansible.builtin.wait_for:
+    host: 127.0.0.1
+    port: "{{ mailserver_rspamd_milter_port }}"
+    timeout: 60
+  tags: [rspamd, antispam]

@@ -119,6 +119,14 @@
 # ========================================
 # Anti-Spam and Anti-Virus
 # ========================================
+# Rspamd is the active spam filter (milter on port 10026). SpamAssassin/
+# spamd is kept installed for compatibility but is no longer wired into
+# Postfix (its orphaned master.cf transport is removed).
+- name: Configure Rspamd
+  ansible.builtin.include_tasks: configure-rspamd.yml
+  when: mailserver_rspamd_enabled | default(true)
+  tags: [rspamd, antispam]
+
 - name: Configure SpamAssassin
   ansible.builtin.include_tasks: configure-spamassassin.yml
   when: mailserver_spamassassin_enabled | default(true)

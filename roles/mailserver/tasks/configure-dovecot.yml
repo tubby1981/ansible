@@ -98,6 +98,62 @@
   notify: Restart dovecot
   tags: [dovecot, imap, pop3]
 
+- name: Configure Dovecot ManageSieve (port 4190 only)
+  ansible.builtin.template:
+    src: dovecot/20-managesieve.conf.j2
+    dest: /etc/dovecot/conf.d/20-managesieve.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart dovecot
+  tags: [dovecot, sieve]
+
+- name: Configure Dovecot Sieve (global spam-to-Junk filing)
+  ansible.builtin.template:
+    src: dovecot/90-sieve.conf.j2
+    dest: /etc/dovecot/conf.d/90-sieve.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart dovecot
+  tags: [dovecot, sieve]
+
+- name: Configure Dovecot quota
+  ansible.builtin.template:
+    src: dovecot/90-quota.conf.j2
+    dest: /etc/dovecot/conf.d/90-quota.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart dovecot
+  tags: [dovecot, quota]
+
+- name: Create global sieve script directory
+  ansible.builtin.file:
+    path: "{{ mailserver_dovecot_sieve_before_path }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  tags: [dovecot, sieve]
+
+- name: Deploy global spam-to-Junk sieve script
+  ansible.builtin.template:
+    src: dovecot/sieve/10-spam-to-junk.sieve.j2
+    dest: "{{ mailserver_dovecot_sieve_before_path }}/10-spam-to-junk.sieve"
+    owner: root
+    group: root
+    mode: '0644'
+  tags: [dovecot, sieve]
+
+- name: Pre-compile global sieve scripts with sievec
+  ansible.builtin.command: sievec {{ mailserver_dovecot_sieve_before_path }}/
+  # sievec (re)compiles .sieve -> .svbin; running it unconditionally is
+  # cheap and guarantees the binary exists. Dovecot also auto-compiles on
+  # demand, this just avoids per-message compilation of global scripts.
+  changed_when: false
+  tags: [dovecot, sieve]
+
 - name: Install dovecot-sql.conf.ext (only 2.3)
   ansible.builtin.template:
     src: dovecot-sql.conf.ext.j2
@@ -121,8 +177,8 @@
     src: dovecot/auth-sql.conf.ext.j2
     dest: /etc/dovecot/conf.d/auth-sql.conf.ext
     owner: root
-    group: root
-    mode: '0644'
+    group: dovecot
+    mode: '0640'
   notify: Restart dovecot
   tags: [dovecot, imap, pop3]
 

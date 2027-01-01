@@ -1,5 +1,8 @@
 #MilterSocket unix:/var/run/clamav/clamav-milter.ctl
-MilterSocket inet:8891@127.0.0.1
+# NOTE: port 8890 (not 8891!) — 8891 is used by OpenDKIM. Both used to bind
+# 8891, which made clamav-milter crash with "Address already in use" so no
+# incoming mail was ever virus-scanned.
+MilterSocket inet:8890@127.0.0.1
 MilterSocketMode 660
 FixStaleSocket true
 User clamav

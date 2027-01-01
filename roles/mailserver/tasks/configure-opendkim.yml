@@ -142,6 +142,26 @@
     creates: "/etc/opendkim/keys/{{ mailserver_domain }}/mail.txt"
   tags: [dkim]
 
+- name: Warn about the DKIM DNS record (manual action required)
+  ansible.builtin.debug:
+    msg:
+      - ""
+      - "====================================================================="
+      - " ACTION REQUIRED (DNS — manual, outside Ansible):"
+      - " The TXT record for {{ mailserver_opendkim_selector }}._domainkey.{{ mailserver_domain }}"
+      - " must be updated to the CURRENT key. The server signs with the"
+      - " 2048-bit key in:"
+      - "   /etc/opendkim/keys/{{ mailserver_domain }}/mail.txt"
+      - " Copy its exact contents (including flags such as h=sha256 when"
+      - " present) into the DNS TXT record {{ mailserver_opendkim_selector }}"
+      - "._domainkey.{{ mailserver_domain }}. IN TXT \"...\"."
+      - " Until DNS is updated, all outgoing DKIM signatures fail verification."
+      - " See the 'DKIM DNS record' section in the role README."
+      - "====================================================================="
+      - ""
+  changed_when: false
+  tags: [dkim]
+
 - name: Create readable DKIM DNS record files for additional domains
   ansible.builtin.shell: |
     set -o pipefail

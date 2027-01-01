@@ -106,6 +106,11 @@ LogFormat "%h %l %u %t \"%r\" %>s %O" common
 LogFormat "%{Referer}i -> %U" referer
 LogFormat "%{User-agent}i" agent
 
+# Global access log. Required by fail2ban (apache-auth/wordpress jails
+# read /var/log/apache2/*access.log); vhost_combined keeps the vhost
+# name as the first field so multiple sites can share one log file.
+CustomLog {{ apache_log_dir | default('/var/log/apache2') }}/access.log vhost_combined
+
 # Include generic snippets of statements
 IncludeOptional conf-enabled/*.conf
 

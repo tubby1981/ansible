@@ -22,6 +22,9 @@ mailserver_spf_record: "v=spf1 mx ~all"
 
 # DMARC Record (for documentation)
 # ---------------------------------
+# NOTE: keep p=quarantine until DKIM/SPF are verified stable in the wild
+# (see the DKIM DNS section in the role README); only then move the DNS
+# record to p=reject. This is an external DNS action.
 mailserver_dmarc_record: "v=DMARC1; p=quarantine; rua=mailto:{{ mailserver_server_admin }}"
 
 # Postfix Configuration
@@ -31,14 +34,14 @@ mailserver_postfix_mydomain: "{{ mailserver_domain }}"
 mailserver_postfix_myorigin: "$mydomain"
 mailserver_postfix_inet_interfaces: "all"
 mailserver_postfix_inet_protocols: "ipv4"
-mailserver_postfix_message_size_limit: 52428800  # 50MB
+mailserver_postfix_message_size_limit: 26214400  # 25MB (matches clamav-milter MaxFileSize)
 
 # Dovecot Configuration
 # ---------------------------------------------------------------------------------
 mailserver_dovecot_mail_driver: "maildir"
 mailserver_dovecot_mail_path: "~/Maildir"
 mailserver_dovecot_mail_home: "{{ mailserver_storage_path }}/%{user|domain}/%{user|username}"
-mailserver_dovecot_protocols: "imap pop3 lmtp"
+mailserver_dovecot_protocols: "imap lmtp sieve"
 
 # Mail Forwarding Configuration
 # -----------------------------------------------------------------------------------------

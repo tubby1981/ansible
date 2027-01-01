@@ -85,25 +85,26 @@
   notify: Restart postfix
   tags: [postfix, mta]
 
-- name: Create SASL configuration directory
+- name: Remove obsolete saslauthd SASL configuration
   ansible.builtin.file:
-    path: /etc/postfix/sasl
-    state: directory
-    owner: root
-    group: root
-    mode: '0755'
+    path: /etc/postfix/sasl/smtpd.conf
+    state: absent
+  # smtpd_sasl_type = dovecot: SASL is handled by Dovecot's auth socket,
+  # saslauthd is not running and this file is dead configuration.
+  notify: Restart postfix
   tags: [postfix, mta]
 
-- name: Configure SASL authentication
-  ansible.builtin.copy:
-    dest: /etc/postfix/sasl/smtpd.conf
-    content: |
-      pwcheck_method: saslauthd
-      mech_list: PLAIN LOGIN
+- name: Configure Postfix TLS relay policy map
+  ansible.builtin.template:
+    src: postfix/tls_policy.j2
+    dest: /etc/postfix/tls_policy
     owner: root
     group: root
     mode: '0644'
-  notify: Restart postfix
+  when: mailserver_postfix_use_relay
+  notify:
+    - Postmap tls_policy
+    - Restart postfix
   tags: [postfix, mta]
 
 - name: Configure Postfix SASL relay credentials
@@ -120,6 +121,7 @@
     - Postmap sasl_passwd
     - Restart postfix
   tags: [postfix, mta]
+  no_log: true
 
 - name: Add postfix user to sasl group
   ansible.builtin.user:

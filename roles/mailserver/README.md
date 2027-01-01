@@ -4,11 +4,11 @@ A production-ready Ansible role for deploying a fully functional, secure mail se
 
 ## Features
 
-- ✅ **Full Mail Stack**: Postfix (MTA) + Dovecot (IMAP/POP3)
+- ✅ **Full Mail Stack**: Postfix (MTA) + Dovecot (IMAP)
 - ✅ **Web Management**: PostfixAdmin with Apache + Let's Encrypt SSL
 - ✅ **Email Options**: Virtual mailboxes AND/OR mail forwarding
 - ✅ **Security Standards**: DKIM, SPF, DMARC, TLS/SSL
-- ✅ **Anti-Spam**: SpamAssassin with Bayesian filtering
+- ✅ **Anti-Spam**: rspamd milter (scoring + Junk filing via Dovecot sieve)
 - ✅ **Anti-Virus**: ClamAV with automatic updates
 - ✅ **Firewall Integration**: Foomuuri multi-zone firewall
 - ✅ **Database Management**: MariaDB + phpMyAdmin
@@ -62,6 +62,35 @@ Before deployment, configure these DNS records:
 **Note**: DKIM record will be generated during deployment.
 
 **Critical**: Configure reverse DNS (PTR) through your VPS provider.
+
+### DKIM DNS record — keep it in sync (manual action)
+
+OpenDKIM signs outgoing mail with the key in
+`/etc/opendkim/keys/<domain>/<selector>.private`; the DNS-ready public
+key is written to `/etc/opendkim/keys/<domain>/mail.txt` during
+deployment. **This TXT record must be updated by hand in your DNS
+zone** (Ansible does not touch DNS):
+
+1. Read the current record: `cat /etc/opendkim/keys/handigerecepten.nl/mail.txt`
+2. Publish it as the TXT record for
+   `mail._domainkey.handigerecepten.nl.` — use the exact contents,
+   including any flags such as `h=sha256` when present.
+3. Verify: `dig TXT mail._domainkey.handigerecepten.nl +short`
+
+> **Known issue (2025-12):** the server signs with a 2048-bit key
+> (generated 2025-12-08) while the live DNS TXT record still contains
+> the old 1024-bit key, so **all outgoing DKIM signatures fail
+> verification externally** until the record is updated. `opendkim.conf`
+> now enforces `MinimumKeyBits 2048`.
+
+**Key rotation (optional, future automation):** rotating a DKIM key is
+a two-step process — generate a new keypair with a new selector, publish
+the new TXT record, wait for TTL/propagation, then switch
+`KeyTable`/`SigningTable` to the new key and remove the old record.
+This can be automated as a role task calling your DNS-provider API
+(e.g. PowerDNS/Hetzner DNS); until then it is a documented manual
+operation. Keep the old selector published for at least the old record's
+TTL after a switch.
 
 ## Role Variables
 
@@ -136,13 +165,26 @@ mail_firewall_management_ips:
   - "10.0.0.0/8"
 ```
 
-### Anti-Spam Configuration (uses spamassassin role)
+### Anti-Spam Configuration (rspamd is the active filter)
+
+Spam filtering is done by **rspamd** (milter on port 10026): scoring,
+SPF/DKIM/DMARC verification, and marking spam with `X-Spam-Flag: YES`,
+which the Dovecot sieve "before" script files into the **Junk** folder.
+SpamAssassin/spamd is kept installed for compatibility but is no longer
+wired into Postfix (its orphaned `master.cf` transport is removed).
 
 ```yaml
-mailserver_spamassassin_enabled: true
+mailserver_rspamd_enabled: true          # active spam filter (milter)
+mailserver_rspamd_milter_port: 10026
+mailserver_spamassassin_enabled: true    # daemon kept, not wired into postfix
 mailserver_spamassassin_required_score: 5.0
-mailserver_spamassassin_use_bayes: 1
 ```
+
+Rspamd needs Redis (installed and enabled by the role) for its Bayesian
+classifier. Bayes starts empty and improves as mail is marked; there is
+no automatic ham/spam corpus yet (see the rspamd migration notes at
+https://rspamd.com/doc/tutorials/migrate_sa.html if you want to carry
+over SpamAssassin training).
 
 ### Anti-Virus Configuration (uses clamav role)
 
@@ -568,14 +610,84 @@ Online testing tools:
 ## Security Features
 
 - ✅ **TLS/SSL**: Let's Encrypt certificates with auto-renewal (apache role)
-- ✅ **DKIM**: Email signing with OpenDKIM
+- ✅ **DKIM**: Email signing with OpenDKIM (2048-bit keys enforced)
 - ✅ **SPF**: Sender Policy Framework configured
 - ✅ **DMARC**: Domain-based Message Authentication
-- ✅ **Anti-Spam**: SpamAssassin with Bayesian learning (spamassassin role)
+- ✅ **Anti-Spam**: rspamd milter (scoring + SPF/DKIM/DMARC verification,
+  spam filed into Junk via Dovecot sieve); SpamAssassin kept for compatibility
 - ✅ **Anti-Virus**: ClamAV with daily updates (clamav role)
 - ✅ **Firewall**: Multi-zone firewall with Foomuuri (foomuuri role)
+- ✅ **Brute-force protection**: fail2ban (dedicated role, nftables action)
 - ✅ **Access Control**: IP-based restrictions for admin interfaces
 - ✅ **Secure Authentication**: TLS-only authentication for SMTP/IMAP
+- ✅ **Quota**: per-user Dovecot quota (default 1G) prevents disk exhaustion
+
+## Hardening & Operations Notes
+
+### Milter chain and `milter_default_action`
+
+Incoming mail passes through three milters, in this order:
+
+| Port | Service | Responsibility |
+|------|---------|----------------|
+| 10026 | rspamd | spam scoring, SPF/DKIM/DMARC verification, `X-Spam-Flag` marking |
+| 8890 | clamav-milter | virus scanning (`OnInfected Reject`, `OnFail Defer`) |
+| 8891 | opendkim | DKIM signing of outgoing mail |
+
+`milter_default_action = tempfail` (**fail-closed**, the default here):
+when a milter is unavailable, mail is deferred and retried — no
+unscanned or unsigned mail is accepted. The trade-off is availability:
+a milter outage delays all mail. If availability matters more than
+security for your setup, set `mailserver_postfix_milter_default_action`
+to `accept` (fail-open) — mail then flows during an outage but arrives
+unscanned/unsigned.
+
+> **History:** clamav-milter and OpenDKIM both used to bind
+> `127.0.0.1:8891`, so clamav-milter crashed ("Address already in use")
+> and **no incoming mail was ever virus-scanned**. clamav-milter now
+> listens on 8890.
+
+### Message size vs. virus scanning
+
+`message_size_limit = 26214400` (25 MB) matches clamav-milter
+`MaxFileSize` (25 MB): messages larger than the scanner's limit would
+not be scanned, so Postfix rejects them up front instead. If you need
+larger messages, raise **both** `mailserver_postfix_message_size_limit`
+and `mailserver_clamav_max_file_size` together.
+`ArchiveBlockEncrypted` stays `false` on purpose (encrypted archives are
+common in legitimate mail; blocking them causes false positives).
+
+### Quota
+
+Dovecot enforces a per-user quota (default `1G`, variable
+`mailserver_dovecot_default_quota`) via `conf.d/90-quota.conf`.
+Per-mailbox limits from the PostfixAdmin database (`mailbox.quota`)
+are **not** wired up yet; to use them, return a `quota_storage_size`
+userdb extra field from the SQL userdb (see the Dovecot 2.4 quota
+docs). `mailbox_size_limit` stays `0` — the quota caps total usage.
+
+### Listeners and firewall
+
+- IMAP-only: plain IMAP (143), POP3 (110/995) and the deprecated
+  ManageSieve port (2000) listeners are gone; IMAPS (993) and
+  ManageSieve (4190) remain.
+- The foomuuri `mail-services` macro allows `25, 465, 587, 993, 4190`
+  (port 143 removed; 9001 removed — nothing listens on it, it came from
+  a tubby1981 example macro and is not a standard mail port).
+- fail2ban (dedicated role) jails postfix / postfix-sasl / dovecot and
+  uses fail2ban's native `nftables` action — a separate nftables table
+  (`inet f2b-table`) that coexists with foomuuri without changes.
+
+### External DNS actions (not automated)
+
+1. **DKIM TXT record**: update `mail._domainkey.<domain>` to the
+   contents of `mail.txt` (see "DKIM DNS record" above). Required —
+   outgoing DKIM currently fails externally.
+2. **Spamhaus**: register the server IP at
+   https://www.spamhaus.org/lookup/ (zen.spamhaus.org is in the RBL
+   list). Unregistered IPs can be listed and block legitimate mail.
+3. **DMARC**: keep `p=quarantine` until DKIM/SPF are verified stable in
+   the wild, then move the DNS record to `p=reject`.
 
 ## Troubleshooting
 
@@ -727,7 +839,8 @@ Available tags:
 6. **Keep system updated** with security patches
 7. **Backup regularly** (config + database + mailboxes)
 8. **Use strong passwords** for all accounts
-9. **Enable fail2ban** for brute-force protection (via foomuuri role)
+9. **Enable fail2ban** for brute-force protection (dedicated `fail2ban` role,
+   playbook `fail2ban.yml`)
 
 ## License
 
