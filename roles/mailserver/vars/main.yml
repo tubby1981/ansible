@@ -33,7 +33,13 @@ mailserver_postfix_myhostname: "{{ mailserver_hostname }}"
 mailserver_postfix_mydomain: "{{ mailserver_domain }}"
 mailserver_postfix_myorigin: "$mydomain"
 mailserver_postfix_inet_interfaces: "all"
-mailserver_postfix_inet_protocols: "ipv4"
+# IPv6: the domain advertises an AAAA record (2a01:4f8:1c1a:66cf::1) and
+# internet.nl flags IPv4-only mail as unreachable for IPv6 senders. Enable
+# both stacks. Dovecot already listens on IPv6 and foomuuri uses the
+# nftables inet family, so the mail-services macro covers IPv6 too. NOTE:
+# this also affects outbound connections — verify mail to the relay still
+# flows after applying (Hetzner IPv6 egress is normally fine).
+mailserver_postfix_inet_protocols: "all"
 mailserver_postfix_message_size_limit: 26214400  # 25MB (matches clamav-milter MaxFileSize)
 
 # Dovecot Configuration

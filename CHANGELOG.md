@@ -5,6 +5,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.1.2] — 2027-01-01
+
+### Changed
+
+- **postfix TLS ciphers**: on top of the `high` grade, explicitly exclude
+  weak suites (anonymous, CBC+SHA1, ARIA, CAMELLIA, DHE/RSA key exchange,
+  legacy bulk/hash ciphers) for both opportunistic and mandatory TLS. The
+  `high` grade still permits these on OpenSSL 3.x; internet.nl/NCSC flag
+  them as insufficient. What remains: AEAD over ECDHE + TLS 1.3.
+- **postfix IPv6**: `mailserver_postfix_inet_protocols` ipv4 → all. The
+  domain advertises an AAAA record, so IPv4-only mail was unreachable for
+  IPv6 senders (internet.nl failure). Dovecot already listens on IPv6 and
+  foomuuri's nftables inet-family rules cover IPv6.
+
 ## [1.1.1] — 2027-01-01
 
 ### Fixed
