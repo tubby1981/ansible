@@ -123,6 +123,22 @@
   tags: [postfix, mta]
   no_log: true
 
+- name: Build Postfix hash maps (tls_policy, sasl_passwd)
+  ansible.builtin.command: postmap {{ item }}
+  loop:
+    - /etc/postfix/tls_policy
+    - /etc/postfix/sasl_passwd
+  when: mailserver_postfix_use_relay
+  changed_when: false
+  # The source files are the source of truth: postmap is idempotent, so
+  # regenerating the .db maps on every run is cheap and self-healing. The
+  # notify-handlers above alone are not reliable — a play that fails
+  # halfway drops the handler queue, and later runs see unchanged source
+  # files (no notify). That left /etc/postfix/tls_policy.db missing, so
+  # relay TLS policy lookups failed and outbound mail was deferred
+  # (dsn 4.7.5, "client TLS configuration problem").
+  tags: [postfix, mta]
+
 - name: Add postfix user to sasl group
   ansible.builtin.user:
     name: postfix

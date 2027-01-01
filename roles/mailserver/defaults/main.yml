@@ -92,11 +92,10 @@ mailserver_postfix_message_size_limit: 26214400
 #   accept   = fail-open (mail flows, but unscanned/unsigned)
 mailserver_postfix_milter_default_action: "tempfail"
 
-# TLS cipher suites (Mozilla "intermediate" profile, TLS 1.2+). The line
-# continuation (backslash) keeps this a single-line string without
-# inserting spaces.
-mailserver_postfix_tls_ciphers: "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:\
-  ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384"
+# NOTE: intentionally no mailserver_postfix_tls_ciphers variable — postfix's
+# smtpd_tls_ciphers / smtpd_tls_mandatory_ciphers accept only grade names
+# (low/medium/high). A Mozilla-style cipher list there triggers "invalid
+# cipher grade" per connection and breaks STARTTLS (see main.cf.j2).
 
 # Dovecot quota and sieve
 mailserver_dovecot_default_quota: "1G"

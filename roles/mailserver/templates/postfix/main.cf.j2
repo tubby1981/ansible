@@ -83,10 +83,15 @@ smtpd_tls_key_file = {{ mailserver_ssl_certificate_key }}
 smtpd_tls_security_level = may
 smtpd_tls_auth_only = yes
 smtpd_tls_protocols = !SSLv2, !SSLv3, !TLSv1, !TLSv1.1
-# Mozilla "intermediate" cipher list (TLS 1.2+) instead of the generic "high"
-smtpd_tls_ciphers = {{ mailserver_postfix_tls_ciphers }}
+# NOTE: smtpd_tls_ciphers / smtpd_tls_mandatory_ciphers accept only cipher
+# GRADES (low/medium/high) — not full OpenSSL cipher lists. An explicit
+# list (e.g. Mozilla "intermediate") makes postfix log "invalid cipher
+# grade" on every connection and the STARTTLS handshake fails, so clients
+# cannot submit mail (Roundcube included). "high" is the strongest grade
+# postfix offers and excludes weak suites.
+smtpd_tls_ciphers = high
 smtpd_tls_mandatory_protocols = !SSLv2, !SSLv3, !TLSv1, !TLSv1.1
-smtpd_tls_mandatory_ciphers = {{ mailserver_postfix_tls_ciphers }}
+smtpd_tls_mandatory_ciphers = high
 smtpd_tls_session_cache_database = btree:${data_directory}/smtpd_scache
 smtpd_tls_loglevel = 1
 smtpd_tls_received_header = yes

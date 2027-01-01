@@ -41,7 +41,7 @@ jobs:
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" \
               --title "$TAG" \
-              --notes "Collection release ${TAG#v}: production target-state sync, deprecation fixes for ansible-core 2.22+, check-mode hardening, English documentation, hardened galaxy build_ignore. See CHANGELOG.md for the full change list."
+              --notes "Collection release ${TAG#v}. See CHANGELOG.md for the full change list."
           fi
           gh release upload "$TAG" "${RUNNER_TEMP}"/dist/*.tar.gz --clobber
 

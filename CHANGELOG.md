@@ -5,6 +5,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.1.1] — 2027-01-01
+
+### Fixed
+
+- **postfix TLS (regression from 1.1.0)**: reverted
+  `smtpd_tls_ciphers` / `smtpd_tls_mandatory_ciphers` from the Mozilla
+  "intermediate" cipher list back to the `high` grade. These parameters
+  accept only grade names; the explicit list made postfix log
+  `invalid cipher grade` on every connection and broke the STARTTLS
+  handshake on submission/smtps — Roundcube and any SMTP client could not
+  send mail (receiving was unaffected). The unused
+  `mailserver_postfix_tls_ciphers` default is removed with it.
+- **postfix hash maps built unconditionally**: `postmap` for `tls_policy`
+  and `sasl_passwd` now runs as a regular task on every run. The
+  notify-handlers alone were not reliable: a play that fails halfway drops
+  the handler queue, and later runs see unchanged source files (no
+  notify). This left `/etc/postfix/tls_policy.db` missing, so relay TLS
+  policy lookups failed and outbound mail was deferred (`4.7.5`,
+  "client TLS configuration problem").
+
 ## [1.1.0] — 2027-01-01
 
 ### Added
